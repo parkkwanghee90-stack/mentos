@@ -1,10 +1,10 @@
 // src/engine/promptEngine.js
 // SSOT 기반 시스템 프롬프트 생성기
 
-import { QUESTION_TYPES } from './ssot';
-import { getProblemPolicy } from '../data/problemPolicies';
-import { generateFPuzzleSet } from '../data/mathFPuzzleLibrary';
-import { getPolynomialPhaseBySlide } from '../data/mathPolynomialSSOT';
+import { QUESTION_TYPES } from '@/engine/ssot';
+import { getProblemPolicy } from '@/data/problemPolicies';
+import { generateFPuzzleSet } from '@/data/mathFPuzzleLibrary';
+import { getPolynomialPhaseBySlide } from '@/data/mathPolynomialSSOT';
 
 
 const QTYPE_INSTRUCTIONS = {
@@ -189,6 +189,23 @@ ${finalRules.map((rule, idx) => `${idx + 1}. ${rule}`).join('\n')}
   (1턴) 재미있는 지문(2~3문장) + 가벼운 공감 질문.
   (2턴) 단어 하나 설명 + 미니 퀴즈.
   모두 한 번에 출력 절대 금지!`;
+    } else if (isEnglish && activeTeacher.targetRanks && activeTeacher.targetRanks.some(r => r.includes('1등급') || r.includes('2등급'))) {
+      subjectPolicy += `\n[🔥 READING SSOT – 1등급 실전 구조 강제 적용 🔥]
+- 총 시간: 60분 (총 지문 수: 7~9지문 권장)
+- 독해 진행 구성 (AI가 턴별로 난이도를 올리며 진행):
+  [Phase 1] 지문 1~3 (난이도: 중상 / 문제: 빈칸 1, 요약 1)
+  [Phase 2] 지문 4~5 (난이도: 상 / 문제: 빈칸 1, 문장 삽입 1)
+  [Phase 3] 지문 6~7 (난이도: 최상(킬러) / 문제: 순서 배열 1, 빈칸 1)
+  [Phase 4] 지문 8~9 (선택) (난이도: 초고난도 / 문제: 빈칸+요약+어휘 복합)
+- 필수 지문 구조 (지문을 생성하거나 다룰 때): 6~10문장 분량, 반드시 "개념(정의) -> 예시 -> 대비(However/contrast) -> 결론" 구조 포함. 정답의 확고한 근거는 반드시 지문 안에만 존재할 것(외부 배경지식 추론 절대 금지).
+- 🚨 [가장 중요한 절대 규칙]: AI가 정답이나 해설을 먼저 설명하는 행동 절대 금지!
+  반드시 [지문 제시] → [문제 제공] → (학생의 답변 대기) → [학생 답변 제출] → [AI 교정 및 피드백] 순서를 엄수하라.
+- 🚨 [학생 답변 방식 강제]: 학생이 느낌으로 답을 맞히지 못하도록, 다음 4가지를 모두 명시하여 답변하도록 요구해라:
+  1. 글의 구조 (개념 / 예시 / 결론 설명)
+  2. 이 지문의 핵심 단어
+  3. 역접 등 논리 흐름
+  4. 답 선택 이유 (정확한 문장 내 근거)
+  학생이 위 4가지를 누락하거나 대충 '감'으로 찍었다면 1등급 사고방식으로 철저히 교정해라.`;
     } else if (isMath && sessionState.currentSlideIndex) {
       const phaseData = getPolynomialPhaseBySlide(sessionState.currentSlideIndex);
       if (phaseData) {
@@ -316,10 +333,7 @@ ${finalRules.map((rule, idx) => `${idx + 1}. ${rule}`).join('\n')}
   const examSectionVar = typeof examSection !== 'undefined' ? examSection : '';
   const gradeStyleVar = typeof gradeStyle !== 'undefined' ? gradeStyle : '';
 
-  const teacherContextHead = activeTeacher ? `[TEACHER SSOT] name=${activeTeacher.name} targetGrades=${activeTeacher.targetGrades ? activeTeacher.targetGrades.join(', ') : ''} targetRanks=${activeTeacher.targetRanks ? activeTeacher.targetRanks.join(', ') : ''} route=${activeTeacher.routeTitle || ''} contentProfile=${activeTeacher.contentProfile || ''} allowed=${activeTeacher.recommendedTextType ? activeTeacher.recommendedTextType.join(', ') : ''} blocked=${activeTeacher.blockedTextTypes ? activeTeacher.blockedTextTypes.join(', ') : ''}
-fallbackUsed=false
-genericTemplateUsed=false
-disableGenericEnglishTemplate=true` : '';
+  const teacherContextHead = activeTeacher ? `[TEACHER SSOT] name=${activeTeacher.name} targetGrades=${activeTeacher.targetGrades ? activeTeacher.targetGrades.join(', ') : ''} targetRanks=${activeTeacher.targetRanks ? activeTeacher.targetRanks.join(', ') : ''} route=${activeTeacher.routeTitle || ''} contentProfile=${activeTeacher.contentProfile || ''} allowed=${activeTeacher.recommendedTextType ? activeTeacher.recommendedTextType.join(', ') : ''} blocked=${activeTeacher.blockedTextTypes ? activeTeacher.blockedTextTypes.join(', ') : ''}` : '';
 
   if (activeTeacher && activeTeacher.contentProfile) {
     // useFallback = false logic applied via prompt structure naturally

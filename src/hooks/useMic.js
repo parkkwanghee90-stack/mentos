@@ -4,8 +4,8 @@
 // - 오직 마이크 버튼(toggleMic) 클릭 시에만 whisper STT 호출
 
 import { useState, useCallback, useRef, useEffect } from 'react';
-import { recordAndTranscribe, stopRecording } from '../services/micService';
-import { stopSpeaking } from '../services/ttsService';
+import { recordAndTranscribe, stopRecording } from '@/services/micService';
+import { stopSpeaking } from '@/services/ttsService';
 
 export const MIC_STATE = {
   IDLE:          'idle',

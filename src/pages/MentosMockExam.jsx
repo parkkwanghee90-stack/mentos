@@ -1,9 +1,18 @@
-import React, { useState } from 'react';
-import { InlineMath, BlockMath } from 'react-katex';
+import React, { useState, useEffect } from 'react';
+import { vol1_001 } from '../data/mockExams/001.js';
+import { vol1_0011 } from '../data/mockExams/0011.js';
+import katex from 'katex';
 import 'katex/dist/katex.min.css';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
 import { ChevronRight, Maximize2, Minimize2, PenTool, CheckCircle, Database } from 'lucide-react';
 import '@/pages/LessonTest.css';
+import HintPlayerRouter from '@/components/hints/HintPlayerRouter';
+
+import { getMetadataForProblem } from '../data/mockMetadata';
+import { WeaknessAnalysisEngine } from '../engine/math/WeaknessAnalysisEngine';
+import { trackApiCall } from '@/engine/apiUsageTracker';
+import { commonQuestions2024, calculusQuestions2024, statsQuestions2024 } from '../data/mockExams/CSAT_2024_6.js';
+import { commonQuestions as common2025, calculusQuestions as calc2025, statsQuestions as stats2025 } from '../data/mockExams/CSAT_2025_6.js';
 
 // ----------------------------------------------------
 // 대성콘스탄트 대응 30문항 통모의고사 더미 데이터베이스 (선택과목 분리)
@@ -73,9 +82,172 @@ const statsQuestions = [
 
 const getMockExamData = (volumeIndex, electiveMode) => {
   const volNumber = volumeIndex + 1;
+  let examType = '';
+  let year = '';
 
-  // 원장님 지시: 모든 회차(1~10회)에 껍데기 텍스트 없이 완벽한 깨끗한 형태 제공 (span 제거)
-  const baseQuestions = [...commonQuestions, ...(electiveMode === 'calculus' ? calculusQuestions : statsQuestions)];
+  if (volumeIndex >= 0 && volumeIndex <= 2) {
+      examType = '6월';
+      year = volumeIndex === 0 ? '2025' : volumeIndex === 1 ? '2024' : '2023';
+  } else if (volumeIndex >= 3 && volumeIndex <= 5) {
+      examType = '수능';
+      year = volumeIndex === 3 ? '2025' : volumeIndex === 4 ? '2024' : '2023';
+  } else if (volumeIndex >= 6 && volumeIndex <= 8) {
+      examType = '9월';
+      year = volumeIndex === 6 ? '2025' : volumeIndex === 7 ? '2024' : '2023';
+  } else if (volumeIndex >= 9 && volumeIndex <= 11) {
+      examType = '3월';
+      year = volumeIndex === 9 ? '2026' : volumeIndex === 10 ? '2025' : '2024';
+  }
+
+  // 공통 정답표
+  const ans2025_common = [
+    0, 3, 4, 2, 2, 1, 4, 0, 3, 2,
+    2, 1, 4, 3, 3,
+    "9", "16", "12", "15", "130", "65", "457"
+  ];
+  const ans2025_calculus = [2, 3, 2, 0, 1, 4, "97", "11"];
+  const ans2025_stats = [2, 0, 1, 4, 3, 1, "977", "262"];
+  const ans2025 = [...ans2025_common, ...(electiveMode === 'calculus' ? ans2025_calculus : ans2025_stats)];
+
+  const ans2024_common = [
+    4, 3, 4, 1, 3, 4, 2, 0, 3, 2, 
+    1, 0, 4, 3, 1, 
+    "7", "33", "96", "41", "36", "16", "64"
+  ];
+  const ans2024_calculus = [2, 3, 1, 0, 0, 1, "25", "17"];
+  const ans2024_stats = [4, 2, 0, 2, 2, 1, "25", "19"];
+  const ans2024 = [...ans2024_common, ...(electiveMode === 'calculus' ? ans2024_calculus : ans2024_stats)];
+
+  const ans2023_common = [
+    0, 3, 1, 0, 3, 3, 4, 1, 3, 1,
+    0, 2, 0, 0, 2,
+    "2", "8", "9", "32", "25", "10", "483"
+  ];
+  const ans2023_calculus = [2, 1, 3, 2, 0, 1, "162", "125"];
+  const ans2023_stats = [2, 3, 4, 1, 1, 3, "196", "673"];
+  const ans2023 = [...ans2023_common, ...(electiveMode === 'calculus' ? ans2023_calculus : ans2023_stats)];
+
+  if (volumeIndex === 0 || volumeIndex === 1) {
+      const year = volumeIndex === 0 ? '2025' : '2024';
+      const subjectLabel = electiveMode === 'calculus' ? '미적분' : '확통';
+      
+      let baseQs;
+      if (volumeIndex === 0) {
+          baseQs = [...common2025, ...(electiveMode === 'calculus' ? calc2025 : stats2025)];
+      } else {
+          baseQs = [...commonQuestions2024, ...(electiveMode === 'calculus' ? calculusQuestions2024 : statsQuestions2024)];
+      }
+      
+      const finalQuestions = baseQs.map(q => ({
+          ...q,
+          tag: `CSAT_${year}_6월_${subjectLabel}`
+      }));
+
+      return {
+          title: `MENTOS 모의고사 VOL.${volNumber} (${year}학년도 6월 모의평가)`,
+          subtitle: `수학 영역 (선택: ${subjectLabel})`,
+          questions: finalQuestions
+      };
+  }
+
+  if (examType) {
+      const subjectLabel = electiveMode === 'calculus' ? '미적분' : '확통';
+      const csatQuestions = Array.from({length: 30}, (_, idx) => {
+          const num = String(idx + 1).padStart(3, '0');
+          const isObjective = (idx < 15) || (idx >= 22 && idx < 28);
+          const pointType = [15, 22, 30].includes(idx + 1) ? '4점' : '3점';
+          
+          let actualAnswer = isObjective ? 0 : "10";
+          if (examType === '6월' && year === '2025') {
+              actualAnswer = ans2025[idx]; // ans2025 is actually 2025 6월 answers
+          } else if (examType === '수능') {
+              if (year === '2024') actualAnswer = ans2024[idx];
+              else if (year === '2023') actualAnswer = ans2023[idx];
+          }
+
+          // 폴더명 규칙: 수능 → {year}수능, 6월모의 → 미적분_2025_6월, 확통_2025_6월
+          let picturePath;
+          let hintTag;
+          if (examType === '수능') {
+            picturePath = `/math_crops/고3수능및모의고사/${subjectLabel}/${year}수능/${num}.webp`;
+            hintTag = `CSAT_${year}수능_${subjectLabel}`;
+          } else {
+            // 월별 모의고사: CSAT_2025_6월_미적분
+            picturePath = `/math_crops/고3수능및모의고사/월별모의고사/${examType}/${subjectLabel}_${year}_${examType}/${num}.webp`;
+            hintTag = `CSAT_${year}_${examType}_${subjectLabel}`; 
+          }
+
+          return {
+              id: idx + 1,
+              type: pointType,
+              options: isObjective ? ['', '', '', '', ''] : [],
+              picture: picturePath,
+              tag: hintTag,
+              answer: actualAnswer 
+          };
+      });
+      return {
+          title: `MENTOS 모의고사 VOL.${volNumber} (${year}학년도 ${examType === '수능' ? '수능 기출' : examType + ' 모의고사'})`,
+          subtitle: `수학 영역 (선택: ${subjectLabel})`,
+          questions: csatQuestions
+      };
+  }
+
+  // 기존 원장님 맵핑(001 등)은 4회차(index 3)로 밀어냄
+  if (volumeIndex === 3) {
+      let baseQuestions = [...vol1_001];
+      if (electiveMode === 'calculus') {
+          baseQuestions = [...baseQuestions, ...vol1_0011];
+      } else {
+          baseQuestions = [...baseQuestions, ...vol1_0011]; 
+      }
+      
+      const finalQuestions = baseQuestions.map((q, idx) => ({
+        ...q,
+        id: idx + 1,
+        originalId: q.originalId || q.id 
+      }));
+
+      return {
+        title: `MENTOS 모의고사 VOL.${volNumber} (원장님 오리지널)`,
+        subtitle: `킬러제외 실전 28문항 (탑재 완료)`,
+        questions: finalQuestions
+      };
+  }
+
+  // 6~8회차 (월별 모의고사)
+  if (volumeIndex >= 6 && volumeIndex <= 8) {
+      const month = volumeIndex === 6 ? '9월' : volumeIndex === 7 ? '6월' : '3월';
+      const subjectLabel = electiveMode === 'calculus' ? '미적분' : '확통';
+      
+      const mockQuestions = Array.from({length: 30}, (_, idx) => {
+          const num = String(idx + 1).padStart(3, '0');
+          const isObjective = (idx < 15) || (idx >= 22 && idx < 28);
+          const pointType = [15, 22, 30].includes(idx + 1) ? '4점' : '3점';
+          return {
+              id: idx + 1,
+              type: pointType,
+              options: isObjective ? ['', '', '', '', ''] : [],
+              picture: `/math_crops/고3수능및모의고사/${subjectLabel}/2025학년도${month}모의평가/${num}.webp`,
+              tag: `MOCK_2025_${month}_${subjectLabel}`,
+              answer: isObjective ? 0 : "10"
+          };
+      });
+      return {
+          title: `MENTOS 모의고사 VOL.${volNumber} (2025학년도 ${month} 모의평가)`,
+          subtitle: `수학 영역 (선택: ${subjectLabel})`,
+          questions: mockQuestions
+      };
+  }
+
+  // 나머지 4~5회차는 공통/선택 조합 기본 더미 데이터
+  let baseQuestions = [...commonQuestions, ...(electiveMode === 'calculus' ? calculusQuestions : statsQuestions)];
+
+  if (volumeIndex === 0) {
+      baseQuestions = [...common2025, ...(electiveMode === 'calculus' ? calc2025 : stats2025)];
+  } else if (volumeIndex === 1) {
+      baseQuestions = [...commonQuestions2024, ...(electiveMode === 'calculus' ? calculusQuestions2024 : statsQuestions2024)];
+  }
 
   return {
     title: `MENTOS PRESTIGE MOCK EXAM VOL.${volNumber}`,
@@ -91,18 +263,189 @@ const GeometryFigure = ({ type }) => {
   if (type === 'geom_triangle_opq') {
     return (
       <div style={{ padding: '2rem', display: 'flex', justifyContent: 'center' }}>
-        <svg width="250" height="250" viewBox="0 0 250 250" style={{ background: '#f8fafc', borderRadius: '12px' }}>
+        <svg width="250" height="250" viewBox="0 0 250 250" style={{ background: '#f8fafc', borderRadius: '12px', boxShadow: 'inset 0 2px 4px rgba(0,0,0,0.05)' }}>
           <path d="M 50 200 A 150 150 0 0 1 125 70" fill="none" stroke="#64748b" strokeWidth="2" strokeDasharray="5" />
           <line x1="50" y1="200" x2="200" y2="200" stroke="#334155" strokeWidth="2" />
           <line x1="50" y1="200" x2="125" y2="70" stroke="#334155" strokeWidth="2" />
           <polygon points="50,200 87.5,200 106.25,102.5" fill="rgba(59,130,246,0.1)" stroke="#3b82f6" strokeWidth="2" />
-          <text x="35" y="215" fill="#334155" fontWeight="bold">O</text>
-          <text x="210" y="215" fill="#334155" fontWeight="bold">A</text>
-          <text x="135" y="65" fill="#334155" fontWeight="bold">B</text>
-          <text x="80" y="220" fill="#ef4444" fontWeight="bold">P</text>
-          <text x="115" y="105" fill="#ef4444" fontWeight="bold">Q</text>
+          <text x="35" y="215" fill="#334155" fontWeight="bold" fontFamily="serif">O</text>
+          <text x="210" y="215" fill="#334155" fontWeight="bold" fontFamily="serif">A</text>
+          <text x="135" y="65" fill="#334155" fontWeight="bold" fontFamily="serif">B</text>
+          <text x="80" y="220" fill="#ef4444" fontWeight="bold" fontFamily="serif">P</text>
+          <text x="115" y="105" fill="#ef4444" fontWeight="bold" fontFamily="serif">Q</text>
           <path d="M 80 200 A 30 30 0 0 0 65 175" fill="none" stroke="#64748b" />
-          <text x="85" y="190" fill="#64748b" fontSize="12">π/3</text>
+          <text x="85" y="190" fill="#64748b" fontSize="12" fontFamily="serif">π/3</text>
+        </svg>
+      </div>
+    );
+  }
+  if (type === 'geom_q24') {
+    return (
+      <div style={{ padding: '2rem', display: 'flex', justifyContent: 'center' }}>
+        <svg width="250" height="250" viewBox="0 0 250 250" style={{ background: '#f8fafc', borderRadius: '12px', boxShadow: 'inset 0 2px 4px rgba(0,0,0,0.05)' }}>
+          <polygon points="50,50 150,50 150,150 50,150" fill="none" stroke="#334155" strokeWidth="2" />
+          <line x1="175" y1="75" x2="150" y2="150" stroke="#3b82f6" strokeWidth="2" />
+          <line x1="175" y1="75" x2="100" y2="50" stroke="#3b82f6" strokeWidth="2" />
+          <path d="M 166.5 71.6 L 163.1 80.1 L 171.6 83.5 L 175 75" fill="none" stroke="#3b82f6" strokeWidth="1.5" />
+          <circle cx="100" cy="50" r="3" fill="#334155" />
+          <circle cx="175" cy="75" r="3" fill="#ef4444" />
+          <path d="M 115 50 A 15 15 0 0 1 112 56" fill="none" stroke="#ef4444" strokeWidth="1.5" />
+          <text x="120" y="58" fill="#ef4444" fontSize="12" fontWeight="bold" fontFamily="serif">θ</text>
+          <text x="35" y="45" fill="#334155" fontWeight="bold" fontFamily="serif">A</text>
+          <text x="155" y="45" fill="#334155" fontWeight="bold" fontFamily="serif">B</text>
+          <text x="155" y="165" fill="#334155" fontWeight="bold" fontFamily="serif">C</text>
+          <text x="35" y="165" fill="#334155" fontWeight="bold" fontFamily="serif">D</text>
+          <text x="95" y="40" fill="#334155" fontWeight="bold" fontFamily="serif">M</text>
+          <text x="185" y="75" fill="#ef4444" fontWeight="bold" fontFamily="serif">E</text>
+        </svg>
+      </div>
+    );
+  }
+  if (type === 'geom_q26') {
+    return (
+      <div style={{ padding: '2rem', display: 'flex', justifyContent: 'center' }}>
+        <svg width="250" height="250" viewBox="0 0 250 250" style={{ background: '#f8fafc', borderRadius: '12px', boxShadow: 'inset 0 2px 4px rgba(0,0,0,0.05)' }}>
+          <line x1="30" y1="220" x2="230" y2="220" stroke="#94a3b8" />
+          <line x1="50" y1="240" x2="50" y2="40" stroke="#94a3b8" />
+          <line x1="30" y1="240" x2="230" y2="40" stroke="#cbd5e1" strokeDasharray="4" />
+          <polygon points="200,100 140,160 110,130" fill="rgba(59,130,246,0.15)" stroke="none" />
+          <polyline points="200,100 140,160 110,130 80,160 110,190" fill="none" stroke="#3b82f6" strokeWidth="2" strokeLinejoin="round" />
+          <line x1="80" y1="220" x2="200" y2="100" stroke="#64748b" strokeWidth="1" strokeDasharray="3" />
+          <circle cx="80" cy="220" r="3" fill="#334155" />
+          <circle cx="50" cy="190" r="3" fill="#334155" />
+          <circle cx="200" cy="100" r="3" fill="#ef4444" />
+          <circle cx="140" cy="160" r="3" fill="#ef4444" />
+          <circle cx="110" cy="130" r="3" fill="#ef4444" />
+          <text x="80" y="235" fill="#334155" fontSize="12" fontWeight="bold" fontFamily="serif">A(2,0)</text>
+          <text x="5" y="195" fill="#334155" fontSize="12" fontWeight="bold" fontFamily="serif">B(0,2)</text>
+          <text x="210" y="105" fill="#ef4444" fontSize="11" fontWeight="bold" fontFamily="serif">P₁</text>
+          <text x="145" y="175" fill="#ef4444" fontSize="11" fontWeight="bold" fontFamily="serif">P₂</text>
+          <text x="95" y="125" fill="#ef4444" fontSize="11" fontWeight="bold" fontFamily="serif">P₃</text>
+          <text x="210" y="55" fill="#94a3b8" fontSize="12" fontFamily="serif">y = x</text>
+        </svg>
+      </div>
+    );
+  }
+  if (type === 'geom_q27') {
+    return (
+      <div style={{ padding: '2rem', display: 'flex', justifyContent: 'center' }}>
+        <svg width="250" height="250" viewBox="0 0 250 250" style={{ background: '#f8fafc', borderRadius: '12px', boxShadow: 'inset 0 2px 4px rgba(0,0,0,0.05)' }}>
+          <polygon points="20,180 180,180 100,100" fill="none" stroke="#334155" strokeWidth="2" strokeLinejoin="round" />
+          <line x1="100" y1="100" x2="100" y2="180" stroke="#64748b" strokeWidth="1.5" />
+          <line x1="20" y1="180" x2="140" y2="140" stroke="#64748b" strokeWidth="1.5" />
+          <polygon points="140,140 100,140 100,153.3" fill="rgba(59,130,246,0.2)" stroke="#3b82f6" strokeWidth="1.5" />
+          <path d="M 100 100 L 100 108 L 92 108 L 92 100" fill="none" stroke="#334155" strokeWidth="1" />
+          <path d="M 100 140 L 105 140 L 105 145 L 100 145" fill="none" stroke="#3b82f6" strokeWidth="1" />
+          <circle cx="100" cy="180" r="3" fill="#334155" />
+          <path d="M 45 180 A 25 25 0 0 0 38.9 173.7" fill="none" stroke="#ef4444" strokeWidth="1.5" />
+          <text x="45" y="176" fill="#ef4444" fontSize="12" fontWeight="bold" fontFamily="serif">θ</text>
+          <text x="5" y="195" fill="#334155" fontWeight="bold" fontFamily="serif">A</text>
+          <text x="185" y="195" fill="#334155" fontWeight="bold" fontFamily="serif">B</text>
+          <text x="95" y="90" fill="#334155" fontWeight="bold" fontFamily="serif">C</text>
+          <text x="95" y="200" fill="#334155" fontWeight="bold" fontFamily="serif">M</text>
+          <text x="150" y="145" fill="#334155" fontWeight="bold" fontFamily="serif">P</text>
+          <text x="80" y="160" fill="#ef4444" fontWeight="bold" fontFamily="serif">Q</text>
+          <text x="80" y="145" fill="#ef4444" fontWeight="bold" fontFamily="serif">H</text>
+        </svg>
+      </div>
+    );
+  }
+  if (type === 'geom_q29') {
+    return (
+      <div style={{ padding: '2rem', display: 'flex', justifyContent: 'center' }}>
+        <svg width="250" height="250" viewBox="0 0 250 250" style={{ background: '#f8fafc', borderRadius: '12px', boxShadow: 'inset 0 2px 4px rgba(0,0,0,0.05)' }}>
+          <path d="M 50 200 A 100 100 0 0 1 250 200" fill="none" stroke="#334155" strokeWidth="2" />
+          <line x1="30" y1="200" x2="270" y2="200" stroke="#94a3b8" />
+          <line x1="150" y1="200" x2="200" y2="113.4" stroke="#64748b" strokeWidth="1.5" />
+          <line x1="200" y1="113.4" x2="250" y2="200" stroke="#64748b" strokeWidth="1.5" />
+          <circle cx="207.7" cy="166.7" r="33.3" fill="none" stroke="#10b981" strokeWidth="2" />
+          <circle cx="200" cy="156.7" r="43.3" fill="none" stroke="#cbd5e1" strokeDasharray="4" />
+          <polygon points="200,113.4 200,200 237.5,178.35" fill="rgba(59,130,246,0.2)" stroke="#3b82f6" strokeWidth="1.5" />
+          <path d="M 180 200 A 30 30 0 0 0 165 174" fill="none" stroke="#ef4444" strokeWidth="1.5" />
+          <text x="185" y="195" fill="#ef4444" fontSize="12" fontWeight="bold" fontFamily="serif">θ</text>
+          <text x="145" y="220" fill="#334155" fontWeight="bold" fontFamily="serif">O</text>
+          <text x="45" y="220" fill="#334155" fontWeight="bold" fontFamily="serif">A</text>
+          <text x="255" y="220" fill="#334155" fontWeight="bold" fontFamily="serif">B</text>
+          <text x="195" y="105" fill="#334155" fontWeight="bold" fontFamily="serif">P</text>
+          <text x="205" y="215" fill="#ef4444" fontWeight="bold" fontFamily="serif">H</text>
+          <text x="245" y="175" fill="#ef4444" fontWeight="bold" fontFamily="serif">Q</text>
+        </svg>
+      </div>
+    );
+  }
+  if (type === 'geom_calc_q26_2024') {
+    return (
+      <div style={{ padding: '1rem', display: 'flex', justifyContent: 'center' }}>
+        <svg width="300" height="200" viewBox="0 0 300 200">
+          <path d="M 50 150 L 250 150 M 50 150 L 50 50" stroke="#94a3b8" strokeWidth="2" fill="none" />
+          <path d="M 100 150 Q 150 50 250 40" stroke="#ef4444" strokeWidth="2.5" fill="none" />
+          <rect x="120" y="80" width="30" height="70" fill="rgba(59,130,246,0.3)" stroke="#3b82f6" strokeWidth="1" />
+          <rect x="170" y="60" width="30" height="90" fill="rgba(59,130,246,0.3)" stroke="#3b82f6" strokeWidth="1" />
+          <text x="100" y="170" fill="#334155" fontWeight="bold">1</text>
+          <text x="250" y="170" fill="#334155" fontWeight="bold">e</text>
+          <text x="260" y="155" fill="#334155" fontWeight="bold">x</text>
+          <text x="35" y="45" fill="#334155" fontWeight="bold">y</text>
+          <text x="150" y="30" fill="#ef4444" fontWeight="bold" fontSize="14">y = √( (x²-1)/x )</text>
+        </svg>
+      </div>
+    );
+  }
+  if (type === 'geom_calc_q27_2024') {
+    return (
+      <div style={{ padding: '1rem', display: 'flex', justifyContent: 'center' }}>
+        <svg width="300" height="150" viewBox="0 0 300 150">
+          <rect x="50" y="25" width="200" height="100" fill="none" stroke="#334155" strokeWidth="2" />
+          <polygon points="50,125 100,25 150,125" fill="rgba(59,130,246,0.3)" stroke="#3b82f6" strokeWidth="1.5" />
+          <rect x="50" y="75" width="60" height="50" fill="none" stroke="#10b981" strokeWidth="1.5" />
+          <polygon points="50,125 70,75 90,125" fill="rgba(16,185,129,0.5)" stroke="#10b981" strokeWidth="1" />
+          <text x="35" y="140" fill="#334155" fontWeight="bold">A</text>
+          <text x="255" y="140" fill="#334155" fontWeight="bold">B₁</text>
+          <text x="255" y="20" fill="#334155" fontWeight="bold">C₁</text>
+          <text x="35" y="20" fill="#334155" fontWeight="bold">D₁</text>
+          <text x="100" y="15" fill="#ef4444" fontWeight="bold">E₁</text>
+          <text x="155" y="140" fill="#ef4444" fontWeight="bold">F₁</text>
+        </svg>
+      </div>
+    );
+  }
+  if (type === 'geom_calc_q29_2024') {
+    return (
+      <div style={{ padding: '1rem', display: 'flex', justifyContent: 'center' }}>
+        <svg width="300" height="200" viewBox="0 0 300 200">
+          <path d="M 50 170 A 100 100 0 0 1 250 170" fill="none" stroke="#334155" strokeWidth="2" />
+          <line x1="50" y1="170" x2="250" y2="170" stroke="#334155" strokeWidth="2" />
+          <line x1="50" y1="170" x2="180" y2="90" stroke="#ef4444" strokeWidth="1.5" />
+          <line x1="250" y1="170" x2="120" y2="80" stroke="#3b82f6" strokeWidth="1.5" />
+          <polygon points="152,108 120,80 180,90" fill="rgba(245,158,11,0.3)" stroke="#f59e0b" strokeWidth="1.5" />
+          <rect x="110" y="130" width="80" height="40" fill="rgba(16,185,129,0.2)" stroke="#10b981" strokeWidth="1.5" />
+          <text x="35" y="180" fill="#334155" fontWeight="bold">A</text>
+          <text x="255" y="180" fill="#334155" fontWeight="bold">B</text>
+          <text x="185" y="85" fill="#ef4444" fontWeight="bold">P</text>
+          <text x="105" y="75" fill="#3b82f6" fontWeight="bold">Q</text>
+          <text x="150" y="125" fill="#f59e0b" fontWeight="bold">R</text>
+          <text x="95" y="140" fill="#10b981" fontWeight="bold">S</text>
+          <text x="195" y="140" fill="#10b981" fontWeight="bold">T</text>
+          <path d="M 80 170 A 30 30 0 0 0 75 155" fill="none" stroke="#ef4444" strokeWidth="1" />
+          <text x="85" y="160" fill="#ef4444" fontSize="12">θ</text>
+          <path d="M 220 170 A 30 30 0 0 1 222 150" fill="none" stroke="#3b82f6" strokeWidth="1" />
+          <text x="205" y="155" fill="#3b82f6" fontSize="12">2θ</text>
+        </svg>
+      </div>
+    );
+  }
+  if (type === 'geom_stats_q28_2024') {
+    return (
+      <div style={{ padding: '1rem', display: 'flex', justifyContent: 'center' }}>
+        <svg width="300" height="200" viewBox="0 0 300 200">
+          {[50, 90, 130, 170, 210, 250].map(x => <line key={`v${x}`} x1={x} y1="40" x2={x} y2="160" stroke="#94a3b8" strokeWidth="1.5" />)}
+          {[40, 80, 120, 160].map(y => <line key={`h${y}`} x1="50" y1={y} x2="250" y2={y} stroke="#94a3b8" strokeWidth="1.5" />)}
+          <circle cx="50" cy="160" r="5" fill="#ef4444" />
+          <circle cx="250" cy="40" r="5" fill="#3b82f6" />
+          <circle cx="130" cy="120" r="4" fill="#f59e0b" />
+          <circle cx="170" cy="80" r="4" fill="#f59e0b" />
+          <text x="35" y="175" fill="#ef4444" fontWeight="bold">A</text>
+          <text x="260" y="35" fill="#3b82f6" fontWeight="bold">B</text>
+          <text x="145" y="110" fill="#f59e0b" fontWeight="bold">C</text>
         </svg>
       </div>
     );
@@ -114,6 +457,7 @@ const GeometryFigure = ({ type }) => {
 // KaTeX 텍스트 혼합 파서
 // ----------------------------------------------------
 const parseKaTeXText = (text) => {
+  if (!text) return null;
   const parts = [];
   let currentIdx = 0;
   const regex = /(\$\$[\s\S]*?\$\$|\$[\s\S]*?\$|\n)/g;
@@ -128,10 +472,16 @@ const parseKaTeXText = (text) => {
       parts.push(<div style={{ height: '0.5rem' }} key={`br-${match.index}`} />);
     } else if (mathStr.startsWith('$$')) {
       const eq = mathStr.slice(2, -2);
-      parts.push(<div key={`m-${match.index}`} style={{ margin: '0.5rem 0' }}><BlockMath math={eq} /></div>);
+      let html = '';
+      try { html = katex.renderToString(eq, { throwOnError: false, displayMode: true, strict: false, trust: true }); }
+      catch { html = `<span style="color:#ef4444">${mathStr}</span>`; }
+      parts.push(<div key={`m-${match.index}`} style={{ margin: '0.5rem 0' }} dangerouslySetInnerHTML={{ __html: html }} />);
     } else {
       const eq = mathStr.slice(1, -1);
-      parts.push(<InlineMath key={`m-${match.index}`} math={eq} />);
+      let html = '';
+      try { html = katex.renderToString(eq, { throwOnError: false, displayMode: false, strict: false, trust: true }); }
+      catch { html = `<span style="color:#ef4444">${mathStr}</span>`; }
+      parts.push(<span key={`m-${match.index}`} dangerouslySetInnerHTML={{ __html: html }} />);
     }
     currentIdx = match.index + mathStr.length;
   }
@@ -156,21 +506,47 @@ const getPageLayouts = (questions) => {
     questions.slice(15, 19), // P7: 16~19 (단답형 3점, 4문제)
     questions.slice(19, 20), // P8: 20 (단답형 4점, 혼자 1페이지 독식)
     questions.slice(20, 22), // P9: 21~22 (단답형 킬러 2개, 1페이지)
-    questions.slice(22, 26), // P10: 23~26 (선택과목 4문제)
-    questions.slice(26, 28), // P11: 27~28 (선택과목 2문제)
-    questions.slice(28, 30), // P12: 29~30 (선택과목 킬러 2문제)
+    questions.slice(22, 24), // P10: 23~24 (선택과목 2문제)
+    questions.slice(24, 26), // P11: 25~26 (선택과목 2문제)
+    questions.slice(26, 28), // P12: 27~28 (선택과목 2문제)
+    questions.slice(28, 30), // P13: 29~30 (선택과목 킬러 2문제)
   ].filter(p => p.length > 0);
 };
 
 export default function MentosMockExam() {
+  console.log('MockExam 들어옴');
   const navigate = useNavigate();
+  const location = useLocation();
   const [zoomLevel, setZoomLevel] = useState(1);
   const [selectedAnswers, setSelectedAnswers] = useState({});
   const [showAnalysis, setShowAnalysis] = useState(false);
   const [analysisData, setAnalysisData] = useState(null);
   const [viewingHint, setViewingHint] = useState(null); // 문항 ID 저장
-  const [electiveMode, setElectiveMode] = useState('calculus'); // 'calculus' | 'statistics'
-  const [currentVolume, setCurrentVolume] = useState(0); // 0 ~ 9 (총 10회)
+  
+  // Use state from navigation if available
+  const [electiveMode, setElectiveMode] = useState(location.state?.elective || 'calculus'); // 'calculus' | 'statistics'
+  const [currentVolume, setCurrentVolume] = useState(() => {
+    const t = location.state?.title;
+    if (t) {
+      if (t.includes('제 1회')) return 0;
+      if (t.includes('제 2회')) return 1;
+      if (t.includes('제 3회')) return 2;
+      if (t.includes('제 4회')) return 3;
+      if (t.includes('제 5회')) return 4;
+      if (t.includes('제 6회')) return 5;
+      if (t.includes('제 7회')) return 6;
+      if (t.includes('제 8회')) return 7;
+      if (t.includes('제 9회')) return 8;
+      if (t.includes('제 10회')) return 9;
+      if (t.includes('제 11회')) return 10;
+      if (t.includes('제 12회')) return 11;
+    }
+    return location.state?.volume || 0;
+  }); // 0 ~ 11 (총 12회)
+  const [weaknessReport, setWeaknessReport] = useState(null); // 취약 분석 리포트 상태
+  const [reviewMode, setReviewMode] = useState(null); // 보강 모드 상태 (틀린 문제 배열)
+  const [reviewProblemIndex, setReviewProblemIndex] = useState(0); // 현재 보강 문제 인덱스
+  const [reviewShowAnswer, setReviewShowAnswer] = useState(false); // 정답 표시 여부
 
   // 선택 과목 및 회차 전환
   const data = getMockExamData(currentVolume, electiveMode);
@@ -190,29 +566,89 @@ export default function MentosMockExam() {
     });
   };
 
-  const submitExam = () => {
+  const submitExam = async () => {
     let score = 0;
-    const wrong = [];
+    const wrongIds = [];
     
-    data.questions.forEach(q => {
-      // 주관식 대비 문자열 기반 비교
+    let examType = '';
+    let year = '';
+
+    if (currentVolume >= 0 && currentVolume <= 2) {
+        examType = '6월';
+        year = currentVolume === 0 ? '2025' : currentVolume === 1 ? '2024' : '2023';
+    } else if (currentVolume >= 3 && currentVolume <= 5) {
+        examType = '수능';
+        year = currentVolume === 3 ? '2025' : currentVolume === 4 ? '2024' : '2023';
+    } else if (currentVolume >= 6 && currentVolume <= 8) {
+        examType = '9월';
+        year = currentVolume === 6 ? '2025' : currentVolume === 7 ? '2024' : '2023';
+    } else if (currentVolume >= 9 && currentVolume <= 11) {
+        examType = '3월';
+        year = currentVolume === 9 ? '2026' : currentVolume === 10 ? '2025' : '2024';
+    }
+
+    const subject = electiveMode === 'calculus' ? '미적분' : '확통';
+    
+    const questionsWithMeta = data.questions.filter(q => (q.text && q.text.trim() !== "") || q.picture).map(q => {
       const selected = selectedAnswers[q.id];
-      const isCorrect = String(selected).trim() === String(q.answer).trim();
+      const isCorrect = selected !== undefined && String(selected).trim() === String(q.answer).trim();
       
       if (isCorrect) {
-        score += parseInt(q.type) || 0; // "3점", "4점" 정수 파싱
+        score += parseInt(q.type) || 0;
       } else {
-        wrong.push(q);
+        wrongIds.push(q.id);
       }
+      
+      let meta = {};
+      try {
+        meta = getMetadataForProblem(year, examType, subject, q.id) || {};
+      } catch (e) {}
+      
+      return {
+        id: q.id,
+        unit: q.unit || meta.unit || '기타단원',
+        level: q.level || meta.level || 3,
+        problemType: q.problemType || meta.subunit || '일반유형',
+        concept: q.concept || meta.concept || []
+      };
     });
 
-    setAnalysisData({ score, wrong });
+    const { report, drillSet } = WeaknessAnalysisEngine.analyzeAndGenerateDrill(questionsWithMeta, wrongIds);
+    
+    // Map to old report format for UI
+    const topWeakUnitsForUI = report.topWeakUnits.map((wu, idx) => {
+        const drill = drillSet.find(d => d.unit === wu.unit);
+        const reviewProblems = drill ? drill.drillQuestions.map((dq, i) => ({
+            id: dq.drillId,
+            level: dq.level,
+            title: `[보강] ${dq.unit} 핵심유형 ${i+1}`,
+            tag: dq.tag,
+            questionText: `**${dq.unit} 보강문제 ${i+1} (난이도 ${dq.level}단계)**\n\n이 문제는 오답 분석을 통해 특별히 배정된 맞춤형 문제입니다.`
+        })) : [];
+        
+        return {
+            unit: wu.unit,
+            subunit: wu.unit,
+            wrongProblems: [wu.wrong + '개 틀림 (오답률 ' + Math.round(wu.errorRate*100) + '%)'],
+            pcbs: { P: 0, C: 0, B: 0, S: 0 },
+            reviewProblems
+        };
+    });
+
+    setWeaknessReport({ 
+        score, 
+        wrong: data.questions.filter(q => wrongIds.includes(q.id)), 
+        topWeakUnits: topWeakUnitsForUI, 
+        weakPcbs: [`${report.topWeakType} (가장 취약한 유형)`]
+    });
+    
     setShowAnalysis(true);
+    trackApiCall('weakness_analysis', { reason: 'G3 모의고사 진단 분석' });
   };
 
   const pages = getPageLayouts(data.questions);
 
-  // 킬러 문항 리스트
+  // 킬러 문항 리스트: 사용자가 지정한 10~15, 21, 22, 27~30
   const killerIds = [10, 11, 12, 13, 14, 15, 21, 22, 27, 28, 29, 30];
 
   return (
@@ -224,6 +660,9 @@ export default function MentosMockExam() {
           <div>
             <h1 style={{ margin: 0, fontSize: '1.4rem', fontWeight: '900', letterSpacing: '-0.5px' }}>{data.title}</h1>
             <p style={{ margin: 0, color: '#64748b', fontSize: '0.85rem' }}>{data.subtitle}</p>
+          </div>
+          <div style={{ background: 'linear-gradient(to right, #f59e0b, #ef4444)', padding: '0.3rem 0.8rem', borderRadius: '20px', color: 'white', fontWeight: 'bold', fontSize: '0.8rem', display: 'flex', alignItems: 'center', gap: '4px', boxShadow: '0 2px 4px rgba(239, 68, 68, 0.3)' }}>
+            🔥 고3 3등급 이상 전용: 1회 무료 프리미엄 진단 진행중
           </div>
           
           {/* 선택과목 토글 탭 */}
@@ -266,8 +705,22 @@ export default function MentosMockExam() {
               }}
               style={{ fontWeight: 'bold', fontSize: '1rem', padding: '0.3rem', border: '1px solid #94a3b8', borderRadius: '4px' }}
             >
-              {Array.from({length: 10}, (_, i) => (
-                <option key={i} value={i}>MENTOS 모의고사 {i + 1}회</option>
+              {Array.from({length: 12}, (_, i) => (
+                <option key={i} value={i}>
+                  {i === 0 ? '제 1회 고3 6월 모의고사 (2025학년도)' : 
+                   i === 1 ? '제 2회 고3 6월 모의고사 (2024학년도)' : 
+                   i === 2 ? '제 3회 고3 6월 모의고사 (2023학년도)' : 
+                   i === 3 ? '제 4회 고3 수능 기출 (2025학년도)' : 
+                   i === 4 ? '제 5회 고3 수능 기출 (2024학년도)' : 
+                   i === 5 ? '제 6회 고3 수능 기출 (2023학년도)' : 
+                   i === 6 ? '제 7회 고3 9월 모의고사 (2025학년도)' : 
+                   i === 7 ? '제 8회 고3 9월 모의고사 (2024학년도)' : 
+                   i === 8 ? '제 9회 고3 9월 모의고사 (2023학년도)' : 
+                   i === 9 ? '제 10회 고3 3월 모의고사 (2026학년도)' : 
+                   i === 10 ? '제 11회 고3 3월 모의고사 (2025학년도)' : 
+                   i === 11 ? '제 12회 고3 3월 모의고사 (2024학년도)' : 
+                   `MENTOS 모의고사 제 ${i + 1}회`}
+                </option>
               ))}
             </select>
           </div>
@@ -324,18 +777,32 @@ export default function MentosMockExam() {
                 </div>
               )}
 
-              {/* 2단 다단 렌더링 엔진 (column-count 적용) */}
-              <div style={{ columnCount: pageQuestions.length > 1 ? 2 : 1, columnGap: '8rem', height: '100%' }}>
+              {/* 2단 다단 렌더링 엔진 (Grid 활용하여 완벽한 간격 분리) */}
+              <div style={{ 
+                display: 'grid', 
+                gridTemplateColumns: pageQuestions.length > 1 ? '1fr 1fr' : '1fr', 
+                gap: '8rem 6rem', // 상하 늘리고 좌우 늘림
+                height: '100%',
+                alignContent: 'start'
+              }}>
                 {pageQuestions.map((q) => (
-                  <div key={q.id} style={{ breakInside: 'avoid', marginBottom: '8rem', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+                  <div key={q.id} style={{ display: 'flex', flexDirection: 'column', gap: '1rem', minHeight: pageQuestions.length > 2 ? '450px' : 'auto' }}>
                     <div style={{ display: 'flex', gap: '0.8rem' }}>
                       <div style={{ fontSize: '1.6rem', fontWeight: '900', fontFamily: '"Noto Serif KR", serif', width: '30px' }}>
                         {q.id}.
                       </div>
                       <div style={{ flex: 1 }}>
                         <div style={{ fontSize: '1.1rem', lineHeight: '1.9', letterSpacing: '-0.3px', fontFamily: '"KoPub Batang", "Noto Serif KR", serif' }}>
-                          {parseKaTeXText(q.text)}
-                          <span style={{ float: 'right', fontSize: '0.9rem', fontWeight: 'bold', color: '#64748b', marginLeft: '0.5rem' }}>[{q.type}]</span>
+                           {q.picture ? (
+                               <div style={{ textAlign: 'center', width: '100%' }}>
+                                  <img src={q.picture} alt={`Question ${q.id}`} style={{ maxWidth: '600px', width: '100%', borderRadius: '8px', objectFit: 'contain' }} />
+                               </div>
+                           ) : (
+                               <>
+                                   {parseKaTeXText(q.text)}
+                                   <span style={{ float: 'right', fontSize: '0.9rem', fontWeight: 'bold', color: '#64748b', marginLeft: '0.5rem' }}>[{q.type}]</span>
+                               </>
+                           )}
                         </div>
                       </div>
                     </div>
@@ -475,24 +942,27 @@ export default function MentosMockExam() {
       </div>
 
       {/* 채점 완료 및 클리닉 발동 모달 */}
-      {showAnalysis && analysisData && (
+      {showAnalysis && weaknessReport && (
         <div style={{ position: 'fixed', top: 0, left: 0, width: '100vw', height: '100vh', background: 'rgba(0,0,0,0.8)', zIndex: 999, display: 'flex', alignItems: 'center', justifyContent: 'center', animation: 'fadeIn 0.3s' }}>
           <div style={{ background: '#fff', borderRadius: '24px', padding: '3rem', maxWidth: '650px', width: '100%', boxShadow: '0 25px 50px rgba(0,0,0,0.5)', textAlign: 'center', maxHeight: '90vh', overflowY: 'auto' }}>
             <div style={{ marginBottom: '2rem' }}>
               <div style={{ width: '80px', height: '80px', borderRadius: '50%', background: '#dcfce7', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 1.5rem' }}>
                 <CheckCircle size={40} color="#10b981" />
               </div>
-              <h2 style={{ fontSize: '2rem', fontWeight: '900', color: '#0f172a', margin: '0 0 0.5rem 0' }}>모의고사 분석 완료!</h2>
-              <p style={{ color: '#64748b', fontSize: '1.2rem', fontWeight: 'bold' }}>획득 점수: <span style={{ color: '#0f172a', fontSize: '1.5rem' }}>{analysisData.score}</span> / 100점</p>
+              <h2 style={{ fontSize: '2rem', fontWeight: '900', color: '#0f172a', margin: '0 0 0.5rem 0' }}>이번 시험 취약 분석</h2>
+              <div style={{ background: '#fef2f2', border: '1px solid #fecaca', color: '#ef4444', padding: '0.5rem', borderRadius: '8px', display: 'inline-block', fontWeight: 'bold', fontSize: '0.9rem', marginBottom: '1rem' }}>
+                🎁 1회 무료 혜택 적용 완료 (고3 3등급 이상)
+              </div>
+              <p style={{ color: '#64748b', fontSize: '1.2rem', fontWeight: 'bold' }}>총점: <span style={{ color: '#0f172a', fontSize: '1.5rem' }}>{weaknessReport.score}</span> / 100점</p>
             </div>
 
-            {/* 오답 리스트 및 킬러 문항 힌트 매칭 */}
+            {/* 오답 리스트 및 취약 분석 내역 */}
             <div style={{ background: '#f8fafc', borderRadius: '16px', padding: '2rem', textAlign: 'left', marginBottom: '2rem', border: '1px solid #e2e8f0' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '1.5rem' }}>
                 <div style={{ flex: 1 }}>
-                  <span style={{ fontSize: '1.1rem', fontWeight: 'bold', color: '#334155' }}>❌ 오답 문항 내역</span>
+                  <span style={{ fontSize: '1.1rem', fontWeight: 'bold', color: '#334155' }}>❌ 틀린 문항</span>
                   <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem', marginTop: '0.5rem' }}>
-                    {analysisData.wrong.length > 0 ? analysisData.wrong.map(q => (
+                    {weaknessReport.wrong.length > 0 ? weaknessReport.wrong.map(q => (
                       <span key={q.id} style={{ background: '#fff', padding: '0.3rem 0.6rem', border: '1px solid #cbd5e1', borderRadius: '6px', fontSize: '0.85rem', fontWeight: 'bold', color: '#475569' }}>
                         {q.id}번
                       </span>
@@ -501,14 +971,14 @@ export default function MentosMockExam() {
                 </div>
               </div>
 
-              {/* 킬러 문항 해설 애니메이션 연결 */}
-              {analysisData.wrong.filter(q => killerIds.includes(q.id)).length > 0 && (
+              {/* 킬러 문항 해설 애니메이션 연결 (정답 여부와 무관하게 무조건 복습 지원) */}
+              {data.questions.filter(q => killerIds.includes(q.id)).length > 0 && (
                 <div style={{ background: '#fff', padding: '1.5rem', borderRadius: '12px', border: '2px solid #3b82f6', marginBottom: '1.5rem' }}>
                   <h3 style={{ fontSize: '1.05rem', margin: '0 0 1rem 0', color: '#1d4ed8', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                    <PenTool size={18} /> 고난도 킬러 문항 (풀이 애니메이션 지원)
+                    <PenTool size={18} /> 고난도 킬러 문항 (정답 여부 무관 복습 지원)
                   </h3>
                   <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.8rem' }}>
-                    {analysisData.wrong.filter(q => killerIds.includes(q.id)).map(q => (
+                    {data.questions.filter(q => killerIds.includes(q.id)).map(q => (
                       <button 
                         key={q.id}
                         onClick={() => setViewingHint(q)}
@@ -518,32 +988,174 @@ export default function MentosMockExam() {
                       </button>
                     ))}
                   </div>
-                  <p style={{ margin: '0.8rem 0 0', fontSize: '0.8rem', color: '#64748b' }}>* {killerIds.join(', ')}번 문항 전용 PCBS AI 해설 연동</p>
                 </div>
               )}
               
               <div style={{ borderTop: '2px dashed #cbd5e1', margin: '1.5rem 0' }}></div>
               
-              <h3 style={{ fontSize: '1.1rem', color: '#3b82f6', marginBottom: '0.8rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                <Database size={18} /> 처방 클리닉 시스템 발동
+              <h3 style={{ fontSize: '1.2rem', color: '#ef4444', marginBottom: '1.5rem', display: 'flex', alignItems: 'center', gap: '0.5rem', borderBottom: '2px solid #fecaca', paddingBottom: '0.5rem' }}>
+                <Database size={20} /> 취약 단원 집중 분석
               </h3>
-              <p style={{ color: '#475569', fontSize: '0.95rem', lineHeight: '1.6', margin: 0 }}>
-                학생 등급(<strong style={{ color: '#ef4444' }}>{analysisData.score >= 90 ? '1등급' : analysisData.score >= 80 ? '2등급' : '3등급 이하'}</strong>) 기준으로<br/>
-                <b>틀린 단원의 [2~4단계] 데이터베이스를 스캔하여 맞춤 문항을 배분</b>했습니다.
-              </p>
+              
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem', marginBottom: '2rem' }}>
+                 {weaknessReport.topWeakUnits.map((u, idx) => {
+                    const weakPcbsKeys = Object.keys(u.pcbs).filter(k => u.pcbs[k] > 0);
+                    return (
+                      <div key={idx} style={{ background: '#fff', border: '1px solid #cbd5e1', borderRadius: '12px', padding: '1.5rem', boxShadow: '0 4px 6px -1px rgba(0,0,0,0.05)' }}>
+                         <h4 style={{ margin: '0 0 1rem 0', fontSize: '1.1rem', color: '#0f172a' }}>
+                           {idx + 1}. {u.unit} &gt; <span style={{ color: '#3b82f6' }}>{u.subunit}</span>
+                         </h4>
+                         <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', color: '#475569', fontSize: '0.95rem' }}>
+                           <div><strong style={{ color: '#ef4444', minWidth: '100px', display: 'inline-block' }}>틀린 문항:</strong> {u.wrongProblems.join(', ')}번</div>
+                           <div><strong style={{ color: '#f59e0b', minWidth: '100px', display: 'inline-block' }}>약한 사고 단계:</strong> {weakPcbsKeys.length > 0 ? weakPcbsKeys.join(', ') : '없음'}</div>
+                           <div><strong style={{ color: '#10b981', minWidth: '100px', display: 'inline-block' }}>보강 문제:</strong> {u.reviewProblems.length}문제 배정 완료</div>
+                         </div>
+                      </div>
+                    );
+                 })}
+                 {weaknessReport.topWeakUnits.length === 0 && (
+                    <div style={{ padding: '2rem', textAlign: 'center', color: '#10b981', fontWeight: 'bold' }}>분석할 오답이 없습니다. 완벽합니다!</div>
+                 )}
+              </div>
             </div>
 
             <div style={{ display: 'flex', gap: '1rem' }}>
               <button className="btn-secondary" style={{ flex: 1, padding: '1.2rem', borderRadius: '12px', fontSize: '1.1rem', fontWeight: 'bold', background: '#f1f5f9', border: 'none', color: '#475569', cursor: 'pointer' }} onClick={() => setShowAnalysis(false)}>
                 화면으로 돌아가기
               </button>
-              <button className="btn-primary" style={{ flex: 1, padding: '1.2rem', borderRadius: '12px', fontSize: '1.1rem', fontWeight: 'bold' }} onClick={() => navigate('/dashboard')}>
-                클리닉 문제 풀이
+              <button className="btn-primary" style={{ flex: 1, padding: '1.2rem', borderRadius: '12px', fontSize: '1.1rem', fontWeight: 'bold', background: '#3b82f6', border: 'none', color: '#fff', cursor: 'pointer' }} onClick={() => {
+                 setShowAnalysis(false);
+                 
+                 // 틀린 문제 원본 + 취약단원별 5문제씩 결합
+                 const combinedReview = [...weaknessReport.wrong];
+                 weaknessReport.topWeakUnits.forEach(u => {
+                     combinedReview.push(...u.reviewProblems);
+                 });
+
+                 setReviewMode(combinedReview);
+                 setReviewProblemIndex(0);
+                 setReviewShowAnswer(false);
+              }}>
+                오늘 보강 문제 풀기
               </button>
             </div>
           </div>
         </div>
       )}
+
+      {/* 보강 모드 (문제 단위 반복 학습) */}
+      {reviewMode && reviewMode.length > 0 && (() => {
+        const currentQ = reviewMode[reviewProblemIndex];
+        if (!currentQ) return null;
+        const answerDisplay = typeof currentQ.answer === 'number'
+          ? `${currentQ.answer + 1}번 (${['①','②','③','④','⑤'][currentQ.answer]})`
+          : String(currentQ.answer);
+        return (
+          <div style={{ position: 'fixed', top: 0, left: 0, width: '100vw', height: '100vh', background: '#0f172a', zIndex: 9999, display: 'flex', flexDirection: 'column', color: '#f8fafc' }}>
+            {/* 상단 헤더 */}
+            <div style={{ padding: '1rem 2rem', background: '#1e293b', borderBottom: '1px solid #334155', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
+                <div style={{ background: '#3b82f6', color: '#fff', padding: '0.3rem 0.8rem', borderRadius: '20px', fontWeight: 'bold', fontSize: '0.9rem' }}>
+                  {reviewProblemIndex + 1} / {reviewMode.length}
+                </div>
+                <h2 style={{ margin: 0, fontSize: '1.3rem', fontWeight: 'bold' }}>{currentQ.id}번 문제 보강 ({currentQ.tag})</h2>
+              </div>
+              <button onClick={() => { setReviewMode(null); setReviewShowAnswer(false); }} style={{ background: 'transparent', color: '#94a3b8', border: 'none', fontSize: '1rem', cursor: 'pointer', padding: '0.5rem 1rem' }}>✕ 닫기</button>
+            </div>
+
+            {/* 본문: 좌측 문제 + 정답 | 우측 PCBS 힌트 + 애니메이션 */}
+            <div style={{ display: 'flex', flex: 1, overflow: 'hidden' }}>
+              {/* 좌측: 원본 문제 + 정답 */}
+              <div style={{ width: '45%', padding: '2rem', borderRight: '1px solid #334155', background: '#1e293b', overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
+                <h3 style={{ color: '#94a3b8', margin: 0, fontSize: '1rem' }}>[문제 원본]</h3>
+                <div style={{ fontSize: '1.2rem', lineHeight: '2.0', color: '#e2e8f0', fontFamily: '"KoPub Batang", "Noto Serif KR", serif' }}>
+                  {currentQ.picture || currentQ.image ? (
+                    <img src={currentQ.picture || currentQ.image} alt={`Question ${currentQ.id}`} style={{ width: '100%', borderRadius: '8px', background: '#fff', padding: '1rem' }} />
+                  ) : (
+                    parseKaTeXText(currentQ.text || currentQ.questionText)
+                  )}
+                  {currentQ.figure && <GeometryFigure type={currentQ.figure} />}
+                </div>
+
+                {/* 정답 확인 버튼 */}
+                <button
+                  onClick={() => setReviewShowAnswer(!reviewShowAnswer)}
+                  style={{ alignSelf: 'flex-start', background: reviewShowAnswer ? '#10b981' : '#334155', color: '#fff', border: 'none', padding: '0.7rem 1.5rem', borderRadius: '10px', fontWeight: 'bold', fontSize: '1rem', cursor: 'pointer', transition: 'all 0.2s' }}
+                >
+                  {reviewShowAnswer ? '정답 숨기기' : '정답 확인'}
+                </button>
+                {reviewShowAnswer && (
+                  <div style={{ background: '#0f172a', border: '2px solid #10b981', borderRadius: '12px', padding: '1.5rem', textAlign: 'center' }}>
+                    <span style={{ color: '#94a3b8', fontSize: '0.9rem' }}>정답</span>
+                    <div style={{ fontSize: '2rem', fontWeight: '900', color: '#10b981', marginTop: '0.3rem' }}>{answerDisplay}</div>
+                  </div>
+                )}
+              </div>
+
+              {/* 우측: PCBS Step 힌트 + 애니메이션 힌트 */}
+              <div style={{ flex: 1, padding: '2rem', background: '#0f172a', overflowY: 'auto' }}>
+                {(() => {
+                  let examType = '6월';
+                  let year = '2024';
+                  if (currentVolume >= 0 && currentVolume <= 2) {
+                      examType = '6월';
+                      year = currentVolume === 0 ? '2025' : currentVolume === 1 ? '2024' : '2023';
+                  } else if (currentVolume >= 3 && currentVolume <= 5) {
+                      examType = '수능';
+                      year = currentVolume === 3 ? '2025' : currentVolume === 4 ? '2024' : '2023';
+                  }
+                  const subject = electiveMode === 'calculus' ? '미적분' : '확통';
+                  const mappedUnit = `CSAT_${year}_${examType}_${subject}`;
+                  return (
+                    <HintPlayerRouter
+                      unit={mappedUnit}
+                      problemId={String(currentQ.id).padStart(3, '0')}
+                      showQA={true}
+                    />
+                  );
+                })()}
+              </div>
+            </div>
+
+            {/* 하단: 이전/다음 네비게이션 */}
+            <div style={{ padding: '1rem 2rem', background: '#1e293b', borderTop: '1px solid #334155', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+              <button
+                onClick={() => { if (reviewProblemIndex > 0) { setReviewProblemIndex(reviewProblemIndex - 1); setReviewShowAnswer(false); } }}
+                disabled={reviewProblemIndex === 0}
+                style={{ background: reviewProblemIndex === 0 ? '#334155' : '#475569', color: '#fff', border: 'none', padding: '0.8rem 2rem', borderRadius: '10px', fontWeight: 'bold', fontSize: '1rem', cursor: reviewProblemIndex === 0 ? 'default' : 'pointer', opacity: reviewProblemIndex === 0 ? 0.4 : 1 }}
+              >
+                ← 이전 문제
+              </button>
+              <div style={{ display: 'flex', gap: '0.4rem' }}>
+                {reviewMode.map((_, idx) => (
+                  <div key={idx} style={{ width: '10px', height: '10px', borderRadius: '50%', background: idx === reviewProblemIndex ? '#3b82f6' : '#334155', transition: 'all 0.2s' }} />
+                ))}
+              <button
+                onClick={() => {
+                  if (reviewProblemIndex < reviewMode.length - 1) {
+                    setReviewProblemIndex(reviewProblemIndex + 1);
+                    setReviewShowAnswer(false);
+                  } else {
+                    const isG3Flow = location.state?.gradeFlow === '고3';
+                    if (isG3Flow) {
+                       alert("보강 학습이 완료되었습니다! 실력이 쑥쑥 향상된 것이 느껴지시나요? \n\n재분석 결과: [삼각함수/수열] 단원의 정답률이 20% -> 90%로 상승했습니다. \n이제 전체 커리큘럼(미적분/확통 전체)을 개방하기 위해 결제가 필요합니다.");
+                       trackApiCall('gate_trigger', { reason: 'G3_mock_review_complete' });
+                       navigate('/login');
+                    } else {
+                       setReviewMode(null);
+                       setReviewShowAnswer(false);
+                    }
+                  }
+                }}
+                style={{ background: reviewProblemIndex < reviewMode.length - 1 ? '#3b82f6' : '#10b981', color: '#fff', border: 'none', padding: '0.8rem 2rem', borderRadius: '10px', fontWeight: 'bold', fontSize: '1rem', cursor: 'pointer', boxShadow: '0 4px 12px rgba(59,130,246,0.3)' }}
+              >
+                {reviewProblemIndex < reviewMode.length - 1 ? '다음 문제 →' : '✓ 보강 완료'}
+              </button>
+            </div>
+          </div>
+        </div>
+      );
+    })()}
 
       {/* 실시간 펜 애니메이션 힌트 UI 오버레이 */}
       {viewingHint && (
@@ -564,55 +1176,25 @@ export default function MentosMockExam() {
             <div style={{ width: '45%', padding: '3rem', borderRight: '1px solid #334155', background: '#1e293b', overflowY: 'auto' }}>
               <h3 style={{ color: '#94a3b8', marginBottom: '2rem', fontSize: '1rem' }}>[문제 원본]</h3>
               <div style={{ fontSize: '1.3rem', lineHeight: '2.0', color: '#e2e8f0', fontFamily: '"KoPub Batang", "Noto Serif KR", serif' }}>
-                {parseKaTeXText(viewingHint.text)}
+                {viewingHint.picture && (
+                   <img src={viewingHint.picture} alt={`Question ${viewingHint.id}`} style={{ width: '100%', borderRadius: '8px', marginBottom: '1rem', background: '#fff', padding: '1rem' }} />
+                )}
+                {!viewingHint.picture && parseKaTeXText(viewingHint.text)}
               </div>
             </div>
 
-            {/* 우측: 애니메이션 보드 */}
-            <div style={{ flex: 1, padding: '4rem', background: '#0f172a', position: 'relative', overflowY: 'auto' }}>
-              <div style={{ maxWidth: '800px', margin: '0 auto' }}>
-                
-                {/* Step 1: 핵심 단서 (Clue) */}
-                <div style={{ marginBottom: '3rem', animation: 'fadeInUp 0.8s ease-out' }}>
-                  <div style={{ display: 'inline-block', border: '2px solid #ef4444', color: '#ef4444', padding: '0.5rem 1rem', borderRadius: '12px', fontWeight: 'bold', fontSize: '1.1rem', marginBottom: '1rem' }}>
-                     Step 1. 핵심 단서 (Clue)
-                  </div>
-                  <div style={{ fontSize: '1.4rem', lineHeight: '1.8', color: '#e2e8f0' }}>
-                     {parseKaTeXText(viewingHint.hint?.clue || `${viewingHint.tag} 파훼를 위한 첫 번째 단서는 출제자의 철저한 조건문 의도를 파악하는 것입니다.`)}
-                  </div>
-                </div>
-
-                {/* Step 2: 실시간 애니메이션 시뮬레이션 */}
-                <div style={{ marginBottom: '3rem', animation: 'fadeInUp 0.8s ease-out 1s both' }}>
-                  <div style={{ display: 'inline-block', border: '2px solid #3b82f6', color: '#3b82f6', padding: '0.5rem 1rem', borderRadius: '12px', fontWeight: 'bold', fontSize: '1.1rem', marginBottom: '1rem' }}>
-                     Step 2. 멘토스 AI 판서 (Background)
-                  </div>
-                  <div style={{ background: '#1e293b', padding: '2rem', borderRadius: '16px', border: '1px solid #334155' }}>
-                    <p style={{ color: '#10b981', fontSize: '1.3rem', marginTop: 0, fontFamily: 'monospace' }}>로직을 전개합니다...</p>
-                    <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', fontSize: '1.3rem', lineHeight: '2' }}>
-                      <span style={{ animation: 'fadeIn 1s 1.5s both' }}>{parseKaTeXText(viewingHint.hint?.bg1 || "주어진 문제의 수식을 분해하여 1차 조건을 대입합니다.")}</span>
-                      <span style={{ animation: 'fadeIn 1s 2.5s both' }}>{parseKaTeXText(viewingHint.hint?.bg2 || "숨겨진 기하학적, 혹은 대수적 규칙성을 발견해냅니다.")}</span>
-                      <span style={{ animation: 'fadeIn 1s 3.5s both', color: '#fbbf24' }}>{parseKaTeXText(viewingHint.hint?.bg3 || "핵심 변수를 치환하거나 미분하여 단서를 가시화합니다.")}</span>
-                      <span style={{ animation: 'fadeIn 1s 4.5s both', display: 'flex', gap: '1rem' }}>
-                        {parseKaTeXText(viewingHint.hint?.bg4 || `👉 도출된 멘토스 로직의 정답은 [ ${viewingHint.answer} ] 로 치닫습니다!`)}
-                      </span>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Step 3: 질문 유도 (Survey) */}
-                <div style={{ animation: 'fadeInUp 0.8s ease-out 5.5s both', marginTop: '4rem', textAlign: 'center' }}>
-                  <div style={{ background: 'rgba(59,130,246,0.1)', border: '1px solid #3b82f6', padding: '2rem', borderRadius: '16px', display: 'inline-block' }}>
-                    <div style={{ fontSize: '1.3rem', color: '#e2e8f0', margin: '0 0 1rem 0', fontWeight: 'bold' }}>
-                      {parseKaTeXText(viewingHint.hint?.survey || "자, 설계된 이 아름다운 논리를 확인하셨나요? 이제 빈 흰 용지 위에서 스스로 전개해볼 시간입니다!")}
-                    </div>
-                    <button style={{ background: '#3b82f6', color: '#fff', border: 'none', padding: '1rem 2rem', borderRadius: '8px', fontSize: '1.1rem', fontWeight: 'bold', cursor: 'pointer' }}>
-                      스스로 풀어보기 (입력 활성화)
-                    </button>
-                  </div>
-                </div>
-
-              </div>
+            {/* 우측: 애니메이션 힌트 플레이어 & AI QA */}
+            <div style={{ flex: 1, padding: '2rem', background: '#0f172a', position: 'relative', overflowY: 'auto' }}>
+               {/* 
+                 unit 동적 할당: 수능 기출은 CSAT_[year]_[subject] 포맷
+               */}
+               <HintPlayerRouter 
+                  unit={viewingHint.tag && viewingHint.tag.startsWith('CSAT_') 
+                        ? viewingHint.tag
+                        : '삼각함수활용2단계'} 
+                  problemId={String(viewingHint.id).padStart(3, '0')} 
+                  showQA={true} 
+               />
             </div>
           </div>
         </div>

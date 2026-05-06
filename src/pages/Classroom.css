@@ -288,3 +288,67 @@
   margin-top: 1rem;
   align-self: center;
 }
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+  .classroom-layout {
+    grid-template-columns: 1fr;
+    padding: 0.5rem;
+  }
+
+  .sidebar-mobile {
+    position: fixed;
+    top: 0;
+    left: -280px;
+    width: 280px;
+    height: 100vh;
+    z-index: 1000;
+    background: #0f172a;
+    transition: left 0.3s ease;
+    box-shadow: 10px 0 30px rgba(0,0,0,0.5);
+  }
+
+  .sidebar-mobile.open {
+    left: 0;
+  }
+
+  .sidebar-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: 999;
+    backdrop-filter: blur(2px);
+  }
+
+  .header-mobile {
+    display: flex !important;
+    padding: 10px 15px;
+    background: #1e293b;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #334155;
+  }
+
+  .classroom-main {
+    padding: 1rem !important;
+  }
+
+  .message-wrapper {
+    max-width: 95%;
+  }
+
+  /* Scale down some components for mobile */
+  .btn-primary, .btn-secondary {
+    padding: 0.6rem 1rem !important;
+    font-size: 0.9rem !important;
+  }
+
+  .timer-overlay {
+    top: 5px !important;
+    font-size: 0.9rem !important;
+    padding: 0.3rem 1rem !important;
+  }
+}
+
+.header-mobile {
+  display: none;
+}

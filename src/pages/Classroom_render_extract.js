@@ -61,7 +61,7 @@ teacherSubject=${currentTeacher?.subject || currentSubject}`);
             
             <div style={{ position: 'relative', height: '100%', display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
               <img 
-                src={`/math_images/polynomial/${currentSlideIndex.toString().padStart(2, '0')}.png`} 
+                src={`/math_images/polynomial/${currentSlideIndex.toString().padStart(2, '0')}.webp`} 
                 alt={`Slide ${currentSlideIndex}`} 
                 style={{ maxWidth: '100%', maxHeight: '100%', objectFit: 'contain', display: 'block', borderRadius: '12px' }} 
                 onError={(e) => { e.target.style.display = 'none'; e.target.parentNode.innerHTML += '<div style="color:red">이미지 로드 실패 (경로 오류)</div>'; }}

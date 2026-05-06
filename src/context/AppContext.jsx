@@ -1,7 +1,7 @@
 import React, { createContext, useContext, useState } from 'react';
-import { detectStudyMode } from '../services/examModeEngine';
-import { INITIAL_STUDENT_STATE, LEVEL_FROM_REPORT } from '../engine/ssot';
-import { updateStateOnAnswer, advancePhase } from '../engine/studentState';
+import { detectStudyMode } from '@/services/examModeEngine';
+import { INITIAL_STUDENT_STATE, LEVEL_FROM_REPORT } from '@/engine/ssot';
+import { updateStateOnAnswer, advancePhase } from '@/engine/studentState';
 
 const AppContext = createContext();
 
@@ -108,6 +108,12 @@ export function AppProvider({ children }) {
     finalMode = studyModeOverride;
   }
   
+  const isEng = teacher && (teacher.subject === 'eng' || teacher.subject === 'english' || teacher.subject === '영어');
+  const hasSSOT = teacher && (teacher.routeTitle || teacher.unitTitle || teacher.contentRules || teacher.listeningRules || teacher.features || teacher.sessionQueue);
+  if (isEng && hasSSOT && (!finalMode || finalMode === 'BASE' || finalMode === 'GROWTH')) {
+    finalMode = 'ENG_SSOT';
+  }
+
   if (teacher) {
     console.log(`[MODE FIXED]
 teacher=${teacher.name}

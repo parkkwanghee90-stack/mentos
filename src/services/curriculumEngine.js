@@ -1,4 +1,4 @@
-import { getCurrentUnit as ssotGetCurrentUnit, getStudyMode } from '../data/curriculumSSOT';
+import { getCurrentUnit as ssotGetCurrentUnit, getStudyMode } from '@/data/curriculumSSOT';
 
 // Helper for other legacy references to avoid breaking
 export const getCurrentScienceUnit = ({ grade, currentDate = new Date() }) => {
@@ -24,8 +24,8 @@ export const getCurrentScienceUnit = ({ grade, currentDate = new Date() }) => {
   };
 };
 
-import { getMathUnitByMonth } from '../data/mathCurriculumSSOT';
-import { parseGrade } from '../data/curriculumSSOT';
+import { getMathUnitByMonth } from '@/data/mathCurriculumSSOT';
+import { parseGrade } from '@/data/curriculumSSOT';
 
 export const getCurrentUnit = ({ subject, grade, currentDate = new Date() }) => {
   const month = currentDate.getMonth() + 1;

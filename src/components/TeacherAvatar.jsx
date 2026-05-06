@@ -1,5 +1,5 @@
 import React from 'react';
-import './TeacherAvatar.css';
+import '@/components/TeacherAvatar.css';
 
 // 상태별 배경색 및 이모지
 const STATE_CONFIG = {
@@ -29,8 +29,12 @@ const SUBJECT_COLOR = {
 export default function TeacherAvatar({ teacher, state = 'idle', mode, unit, intent }) {
   const cfg      = STATE_CONFIG[state] || STATE_CONFIG.idle;
   const subjectC = SUBJECT_COLOR[teacher?.subject] || SUBJECT_COLOR.default;
-  const hasImg   = !!teacher?.images?.[state] || !!teacher?.images?.idle;
-  const imgSrc   = teacher?.images?.[state] || teacher?.images?.idle;
+  const rawImg   = teacher?.images?.[state] || teacher?.images?.idle || teacher?.image;
+  const hasImg   = !!rawImg;
+  let imgSrc     = rawImg;
+  if (rawImg && !rawImg.startsWith('/')) {
+    imgSrc = `/hteachers/${teacher?.subject || 'eng'}/${rawImg}`;
+  }
 
   return (
     <div className="teacher-card">

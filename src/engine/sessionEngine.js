@@ -1,5 +1,6 @@
 // src/engine/sessionEngine.js
 // SSOT 기반 세션 관리 엔진 — UI 독립적
+import { updateTeacherProgress } from '@/engine/studentProfileEngine';
 
 const SESSION_KEY    = 'mentos_session';
 const CHECKPOINT_KEY = 'mentos_checkpoint';
@@ -33,10 +34,10 @@ export const getGradeBand = (levelStr, subject) => {
     if (levelStr.includes('1') || levelStr.includes('2') || levelStr.includes('고')) return 'A-';
     return 'D';
   }
-  if (!levelStr) return '3등급';
+  if (!levelStr) return '';
   if (levelStr.includes('4') || levelStr.includes('5') || levelStr.includes('초급')) return '4~5등급';
   if (levelStr.includes('1') || levelStr.includes('2') || levelStr.includes('고급')) return '1~2등급';
-  return '3등급'; // 기본값
+  return levelStr;
 };
 
 // ── 월간 테스트 캘린더 연동 ──────────────────────────────────────────────────
@@ -203,23 +204,14 @@ export const resumeOrCreate = (params) => {
     inheritedMessages = JSON.parse(localStorage.getItem(messageKey) || '[]');
   } catch {}
 
-  const isForceStart = params.forceNew;
   const existingTeacherId = existing?.teacherProfile?.id || 'unknown';
-
-  if (isForceStart) {
-    inheritedMessages = [];
-    try {
-      localStorage.removeItem(messageKey);
-    } catch {}
-  }
 
   if (
     existing &&
     existing.status === SESSION_STATUS.ACTIVE &&
     existing.subject === params.subject &&
     existing.band === currentBand &&
-    existingTeacherId === currentTeacherId && // 여기서 teacher 강제 분리 체크
-    !isForceStart && 
+    existingTeacherId === currentTeacherId && 
     getRemaining(existing) > 0
   ) {
     const updated = { ...existing, unit: params.unit || existing.unit, teacherProfile: params.teacher };
@@ -227,17 +219,6 @@ export const resumeOrCreate = (params) => {
     return { session: updated, resumed: true };
   }
   
-  // 선생님이 바뀌었거나 새 강제 출발이면 완전분리 새 세션
-  if ((existingTeacherId !== currentTeacherId || isForceStart) && existing) {
-     console.log(`[CLASS RESET]
-prevTeacher=${existingTeacherId}
-nextTeacher=${currentTeacherId}
-isForceStart=${isForceStart}
-messagesCleared=true
-progressCleared=true
-cacheCleared=true`);
-  }
-
   const newSession = createSession(params);
   newSession.messages = inheritedMessages;
   persist(SESSION_KEY, newSession);
@@ -274,6 +255,16 @@ export const saveCheckpoint = ({
     savedAt:          Date.now(),
   };
   persist(CHECKPOINT_KEY, checkpoint);
+  if (session?.teacherProfile?.name) {
+    updateTeacherProgress(session.teacherProfile.name, {
+      currentSession: session.sessionId,
+      progress: {
+        phase: studentState?.lessonPhase || '진행중',
+        unit: session.unit,
+        timeSpent: checkpoint.timeSpent
+      }
+    });
+  }
   return checkpoint;
 };
 
@@ -312,6 +303,17 @@ export const endSession = ({ reason, testResults = [], answers = [], mistakes = 
     sessionSummary: buildSummary({ cur, duration, testResults, mistakes, reason }),
   };
   persist(SESSION_KEY, ended);
+
+  if (cur.teacherProfile?.name) {
+    updateTeacherProgress(cur.teacherProfile.name, {
+      currentSession: cur.sessionId,
+      progress: {
+        phase: 'COMPLETED',
+        unit: cur.unit,
+        timeSpent: Math.round(duration / 1000)
+      }
+    });
+  }
 
   // 학부모 푸시/숙제 생성 로직 상태
   const homework = 'generated';

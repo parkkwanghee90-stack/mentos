@@ -1,7 +1,7 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Brain, Target, Users, BarChart3, ChevronRight } from 'lucide-react';
-import './Landing.css';
+import '@/pages/Landing.css';
 
 export default function Landing() {
   const navigate = useNavigate();
@@ -21,10 +21,10 @@ export default function Landing() {
           </p>
           
           <div className="hero-actions animate-fade-in" style={{ animationDelay: '0.3s' }}>
-            <button className="btn-primary" onClick={() => navigate('/diagnosis')}>
+            <button className="btn-primary" onClick={() => navigate('/')}>
               무료로 시작하기 <ChevronRight size={18} />
             </button>
-            <button className="btn-secondary" onClick={() => navigate('/diagnosis')}>
+            <button className="btn-secondary" onClick={() => navigate('/')}>
               학생으로 시작
             </button>
           </div>

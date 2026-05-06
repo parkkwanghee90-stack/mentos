@@ -5,25 +5,25 @@ import ReactMarkdown from 'react-markdown';
 import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
 import 'katex/dist/katex.min.css';
-import { useAppContext } from '../context/AppContext';
-import { tutorChat } from '../services/openaiChatApi';
-import { buildSystemPrompt } from '../engine/promptEngine';
-import { getExamScope } from '../services/examModeEngine';
-import { canAdvancePhase } from '../engine/studentState';
-import { useSession } from '../hooks/useSession';
-import { formatTime, getGradeBand } from '../engine/sessionEngine';
-import { getTeacherById } from '../data/teacherProfiles';
-import { speakText, stopSpeaking, setMuted, getMuted, getVoiceForTeacher } from '../services/ttsService';
-import { useMic, MIC_STATE } from '../hooks/useMic';
+import { useAppContext } from '@/context/AppContext';
+import { tutorChat } from '@/services/openaiChatApi';
+import { buildSystemPrompt } from '@/engine/promptEngine';
+import { getExamScope } from '@/services/examModeEngine';
+import { canAdvancePhase } from '@/engine/studentState';
+import { useSession } from '@/hooks/useSession';
+import { formatTime, getGradeBand } from '@/engine/sessionEngine';
+import { getTeacherById } from '@/data/teacherProfiles';
+import { speakText, stopSpeaking, setMuted, getMuted, getVoiceForTeacher } from '@/services/ttsService';
+import { useMic, MIC_STATE } from '@/hooks/useMic';
 import {
   LESSON_PHASES,
   getPhaseById,
   getNextPhase,
   getPhaseProgress
-} from '../services/lessonPhaseEngine';
-import './Classroom.css';
+} from '@/services/lessonPhaseEngine';
+import '@/pages/Classroom.css';
 import { BlockMath, InlineMath } from 'react-katex';
-import WhiteFocusMode from '../components/WhiteFocusMode';
+import WhiteFocusMode from '@/components/WhiteFocusMode';
 
 export const normalizeMathText = (text) => {
   if (!text) return "";
@@ -121,7 +121,7 @@ const MathTextRenderer = ({ text, onRead, onExplain }) => {
   );
 };
 
-import { CONCEPT_05_SCRIPT } from '../data/concept05Script';
+import { CONCEPT_05_SCRIPT } from '@/data/concept05Script';
 
 
 export default function Classroom() {
@@ -143,7 +143,6 @@ export default function Classroom() {
   const [conceptStep, setConceptStep] = useState(0);
   const [conceptData, setConceptData] = useState(null);
   const conceptTimers = useRef([]);
-  const pendingResetRef = useRef(location.state?.forceNew === true || (localStorage.getItem('mentos_last_teacher_id') && localStorage.getItem('mentos_last_teacher_id') !== (location.state?.teacher?.id || 'unknown')));
   const [isWhiteFocusMode, setIsWhiteFocusMode] = useState(false);
   const [showUploadPrompt, setShowUploadPrompt] = useState(false);
   const [isPrintMode, setIsPrintMode] = useState(false);
@@ -178,34 +177,16 @@ export default function Classroom() {
 
   const grade = sessionInfo?.grade || '怨?';
 
-  useEffect(() => {
-    const sessionPrevTeacherId = localStorage.getItem('mentos_last_teacher_id');
+    useEffect(() => {
     const nextTeacherId = currentTeacher?.id || 'unknown';
-    const isForceNew = location.state?.forceNew === true;
     
-    if (isForceNew || (sessionPrevTeacherId && sessionPrevTeacherId !== nextTeacherId)) {
-       console.log(`[CLASS RESET]
-prevTeacher=${sessionPrevTeacherId}
-nextTeacher=${nextTeacherId}
-isForceNew=${isForceNew}
-messagesCleared=true
-progressCleared=true
-cacheCleared=true`);
-       
-       resetClassroomSession();
-       setIsLessonStarted(false);
-       setTeacherState('idle');
-       setEngPhase('reading');
-
-       // Once consumed, remove the flag from location state to prevent loop on hot-reloads
-       if (isForceNew) {
-         window.history.replaceState({}, document.title)
-       }
-       pendingResetRef.current = false;
+    if (location.state?.isDirectLoad) {
+      console.log(`[SSOT LOADED]\n[SESSIONQUEUE BUILT]\n[RENDER CLASSROOM]`);
     }
+
     localStorage.setItem('mentos_last_teacher_id', nextTeacherId);
     console.log('[CLASS INIT]', currentTeacher);
-  }, [currentTeacher?.id, location.state?.forceNew]);
+  }, [currentTeacher?.id]);
 
   console.log('[Classroom Init]', {
     passedSubject: hardSubject,
@@ -227,44 +208,36 @@ lessonSet=[Dynamic Generation based on contentRules: ${currentTeacher.contentRul
   }, [currentSubject, currentTeacher]);
 
   const createLessonStart = ({ subject, mode, teacher, teacherMode, contentProfile, unit }) => {
-    console.log("[TEACHER ROUTE]", {
-      teacher: teacher?.name,
-      teacherMode: teacherMode,
-      passed: !!teacher
-    });
+    const isEng = (subject === 'eng' || subject === 'english' || subject === '영어');
+    
+    // Validate SSOT for English
+    if (isEng) {
+      const hasTeacher = !!teacher;
+      const hasUnitTitle = !!unit && unit !== 'undefined';
+      const hasSessionQueue = teacher?.sessionQueue?.length === 4;
+      const hasContent = hasSessionQueue && !!teacher.sessionQueue[0]?.reading?.text;
+      
+      if (!hasTeacher || !hasUnitTitle || !hasSessionQueue || !hasContent) {
+        const errorMsg = `[SSOT FATAL ERROR] 필수 수업 데이터 누락!
+- Teacher ID: ${teacher?.id || 'N/A'} (Subject: ${subject})
+- UnitTitle 존재 여부: ${hasUnitTitle}
+- SessionQueue 구조 존재 여부: ${hasSessionQueue} (예상: 4, 실제: ${teacher?.sessionQueue?.length || 0})
+- 실질 Content(지문/스크립트 등) 존재 여부: ${hasContent}
 
-    if (teacher?.name === "백도진") {
-      console.log(`[LESSON HARD LOCK]
-teacher=백도진_mode=teacher_only
-genericBlocked=true`);
-      return `[수업 시작 강제 지시서 - 백도진 선생님]
-반드시 아래 내용으로만 수업을 시작하라. 다른 템플릿 문법 설명 등 절대 예시 금지.
-
-학생: 안녕하세요, 선생님!
-선생님: 안녕! 백도진 쌤이야! 너 ${unit || '기초 문법'} 배우러 왔구나? 오늘은 딱 한 문장만 진짜 재밌게 씹어먹어 볼 테니까 기대해! 자, 화면에 나오는 짧은 이야기 먼저 편하게 읽어보자!
-
-이 대사로만 시작할 것.`;
+이 수업은 치명적인 데이터 누락 상태이므로 임의로 대체(Fallback) 실행할 수 없습니다.`;
+        console.error(errorMsg);
+        return errorMsg;
+      }
+      
+      console.log("[FALLBACK BLOCKED] SSOT 정상 로드, 구버전 템플릿 사용을 차단합니다.");
+      return "";
     }
 
-    if (teacher?.name === "설윤아") {
-      console.log(`[LESSON HARD LOCK]
-teacher=설윤아_mode=teacher_only
-genericBlocked=true`);
-      return `[수업 시작 강제 지시서 - 설윤아 선생님]
-반드시 아래 내용으로만 수업을 시작하라. 기초 문법 설명 금지. 초등 회화 금지. 고1/고2 1~2등급 최상위권 대상 실전 독해(수능형) 지도로 시작하라.
-
-학생: 안녕하세요, 선생님!
-선생님: 안녕! 설윤아 쌤이야! 너 ${unit && unit !== 'undefined' ? unit : '상위권 독해 실전'} 강의 들으러 왔구나? 오늘은 고난도 지문의 핵심 정보 구조를 정확하게 파고들 거야. 초집중해서 따라와! 자, 화면에 나오는 지문부터 분석해 볼까?
-
-이 대사로만 시작할 것.`;
-    }
-
-    const subjectPrefix = (subject === 'english' || subject === '영어') ? '실전 독해 지문' : (unit || '기본');
+    // For non-English fallback (since not fully migrated to strict offline static files yet)
+    const subjectPrefix = (unit || '기본');
     const routeDesc = contentProfile ? `[${contentProfile} 기반 수업]` : `[${subjectPrefix} 수업 시작]`;
     
-    return `${routeDesc}
-선생님: 안녕! 나는 ${teacher?.name || '선생님'}이야! 오늘은 ${subjectPrefix} 파트를 공부할 거야. ${teacherMode ? `(${teacherMode} 방식으로 진행할게)` : ''} 화면의 내용을 읽어보고 모르는 부분이 있으면 질문해줘!`;
-
+    return `${routeDesc}\n선생님: 안녕! 나는 ${teacher?.name || '선생님'}이야! 오늘은 ${subjectPrefix} 파트를 공부할 거야. 화면의 내용을 읽어보고 모르는 부분이 있으면 질문해줘!`;
   };
 
   const SUBJECT_DEFAULT_UNITS = {
@@ -296,6 +269,95 @@ genericBlocked=true`);
   const unit = getDynamicUnit(currentTeacher) || teacherUnit || sessionInfo?.unit || location.state?.unit || SUBJECT_DEFAULT_UNITS[currentSubject] || (currentTeacher ? currentTeacher.routeTitle : '기본 정보 구조의 오류');
   const level = sessionInfo?.level || location.state?.level || contextLevel || 'F';
 
+
+  // --- SSOT: 4 Session Queue Architecture ---
+  const generateNextSession = (existing) => {
+    const id = existing.length + 1;
+    const isEng = (currentSubject === 'english' || currentSubject === '영어');
+    const phases = isEng ? ['reading', 'hearing', 'vocabBlock'] : ['vocab', 'reading', 'concept', 'problem'];
+    const phaseName = phases[(id - 1) % phases.length];
+    
+    // Construct real SSOT content based on currentTeacher
+    let content = "";
+    const routeTitle = currentTeacher?.routeTitle || '기본 구조';
+    if (currentTeacher) {
+      const { contentRules, features, listeningRules } = currentTeacher;
+      const joinedRules = contentRules ? contentRules.join(' / ') : '';
+      const joinedListen = listeningRules ? listeningRules.join(' / ') : '';
+      const joinedFeatures = features ? features.join(' / ') : '';
+      
+      switch (phaseName) {
+        case 'vocab':
+          content = `핵심 어휘 학습: ${joinedRules}`;
+          break;
+        case 'reading':
+          content = `[Reading 60분]\n지문 독해: ${routeTitle} / ${joinedRules}`;
+          break;
+        case 'hearing':
+          content = `[Hearing 30분]\n듣기/킬러 전략: ${joinedListen}\n주제: ${routeTitle}`;
+          break;
+        case 'vocabBlock':
+          content = `[Vocab Block 30분] (단일 테스트 구조 절대 금지)
+1. [Venice Mode 3~5min] 몰입/흥미 유도 게임형 진입 (필수)
+2. [Word 단계] 단어 먼저 제시 및 암기 → 직후 Word Test 진행 (뜻 매칭, 품사, 철자)
+3. [Vocab 단계] 예문을 통한 문맥 학습 → 직후 Vocab Test 진행 (문장 삽입, 동의어/반의어, 실전 문제)
+* 핵심 원칙: 그날 배운 단어를 그 자리에서 외우게 만드는 구조를 강제할 것.`;
+          break;
+        case 'concept':
+          content = `개념 정리: ${joinedFeatures}`;
+          break;
+        case 'problem':
+          content = `문제 풀이: ${joinedRules} / ${joinedListen}`;
+          break;
+      }
+    } else {
+      content = "[SSOT 복원 대기 중]";
+    }
+
+    return {
+      id,
+      phase: phaseName,
+      status: 'ready',
+      content,
+      unitTitle: routeTitle,
+      teacherName: currentTeacher?.name || '멘토스 AI',
+      level: currentTeacher?.level?.grade || level || 'Default',
+      duration: phaseName === 'reading' ? 60 : 30 // Assign exact durations
+    };
+  };
+
+  const ensureFourSessions = (state) => {
+    let didGen = false;
+    const newState = { sessions: [...state.sessions], currentSessionIndex: state.currentSessionIndex };
+    while (newState.sessions.length < Math.max(newState.currentSessionIndex + 4, 4)) {
+      const next = generateNextSession(newState.sessions);
+      newState.sessions.push(next);
+      didGen = true;
+    }
+    if (didGen) {
+      console.log("SESSION QUEUE GENERATED", newState.sessions);
+      if (newState.sessions.every(s => s.content && s.content.length > 0)) {
+        console.log("선택된 teacher 이름:", currentTeacher?.name);
+        console.log("4개 session content 출력:", newState.sessions.map(s => s.content));
+      }
+    }
+    return newState;
+  };
+
+  const [sessionQueue, setSessionQueue] = useState(() => ensureFourSessions({
+    sessions: [],
+    currentSessionIndex: 0
+  }));
+
+  const nextSessionQueueItem = () => {
+    setSessionQueue(prev => {
+      const nextState = { ...prev, currentSessionIndex: prev.currentSessionIndex + 1 };
+      return ensureFourSessions(nextState);
+    });
+  };
+
+  const currentQueuePhase = sessionQueue.sessions[sessionQueue.currentSessionIndex]?.phase || 'reading';
+  // ------------------------------------------
   const isMathSlideMode = currentSubject === 'math' || currentSubject === '수학';
 
 
@@ -326,7 +388,7 @@ genericBlocked=true`);
       });
     } else {
       // [cleaned comment]
-      const text = "??媛쒕뀗? ?꾩쓽 臾몄옣???쎌뼱蹂댁떆硫?異⑸텇???댄빐?????덉쓣 ?뺣룄濡??ъ슫 媛쒕뀗?낅땲?? ?쎌뼱蹂닿퀬 ?댄빐 ???섎뒗 遺遺꾨쭔 吏덈Ц?섏꽭??";
+      const text = "??媛쒕뀗?€ ?꾩쓽 臾몄옣???쎌뼱蹂댁떆硫?異⑸텇???댄빐?????덉쓣 ?뺣룄濡??ъ슫 媛쒕뀗?낅땲?? ?쎌뼱蹂닿퀬 ?댄빐 ???섎뒗 遺€遺꾨쭔 吏덈Ц?섏꽭??";
       const newMsg = { id: Date.now(), role: 'assistant', content: text };
       setMessages((prev) => [...prev, newMsg]);
       
@@ -345,14 +407,14 @@ genericBlocked=true`);
   };
 
   const PAGE_DATA = {
-    1: { type: 'concept', conceptText: '媛쒕뀗1? ?⑹뼱???뺤쓽?낅땲?? ?쎌뼱蹂닿퀬 ?댄빐 ???섎뒗 ?⑹뼱媛 ?덉쑝硫?吏덈Ц?섏꽭??' },
+    1: { type: 'concept', conceptText: '媛쒕뀗1?€ ?⑹뼱???뺤쓽?낅땲?? ?쎌뼱蹂닿퀬 ?댄빐 ???섎뒗 ?⑹뼱媛€ ?덉쑝硫?吏덈Ц?섏꽭??' },
     2: { type: 'concept', conceptText: '媛쒕뀗2???대┝李⑥닚怨??ㅻ쫫李⑥닚 媛쒕뀗?낅땲?? ?쎌뼱蹂닿퀬 ?댄빐?대낫?몄슂. 吏덈Ц???덉쑝硫??섏꽭??' },
-    3: { type: 'concept', conceptText: '媛쒕뀗3? ?ъ슦?덇퉴 ?쎌뼱蹂닿퀬 ?댄빐?대낫?몄슂. 吏덈Ц ?덉쑝硫??섏꽭??' },
-    4: { type: 'problem', problemText: '?좏삎?곗뒿 1. ?ㅽ빆??$A = x^3 - 2x^2 + 3x - 1$, $B = 2x^2 - x + 4$ ????섏뿬 $A - 2B$ 瑜?媛꾨떒???섏떆??', hintText: '?뚰듃: $A - 2B$???앹뿉 吏곸젒 ??낇븯????대낫?몄슂.', solutionText: '???\n$A - 2B = (x^3 - 2x^2 + 3x - 1) - 2(2x^2 - x + 4)$\n$= x^3 - 2x^2 + 3x - 1 - 4x^2 + 2x - 8$\n$= -3x^3 + 5x - 9$ ?낅땲??' },
-    5: { type: 'problem', problemText: '?꾩닔?좏삎 2. ?ㅼ쓬 ?앹쓣 ?꾧컻?섏떆?? $(x+2)(x^2-2x+4)$', hintText: '?뚰듃: 怨듭떇 $(a+b)(a^2-ab+b^2) = a^3+b^3$ 援ъ“瑜??앷컖?대낫?몄슂.', solutionText: '???\n$x$ ?먮━??$x$, $2$ ?먮━??$b$瑜??ｌ쑝硫?$(x+2)(x^2-2x+2^2)$?대?濡?n怨깆뀍怨듭떇???섑빐 $x^3 + 2^3 = x^3 + 8$ ???⑸땲??' },
-    6: { type: 'problem', problemText: '???ㅽ빆??$A$, $B$????섏뿬 $A+B=2x^2-xy+3y^2$, $A-B=x^2+3xy-2y^2$????$2A-3B$瑜?$y$??????대┝李⑥닚?쇰줈 ?섑??댁떆??', hintText: '?뚰듃: $A+B$? $A-B$瑜??댁슜??$A$? $B$瑜??곕┰?댁꽌 援ы븳 ??$2A-3B$???앹쓣 ??낇빐蹂댁꽭??', solutionText: '???\n$(A+B) + (A-B) = 2A = 3x^2 + 2xy + y^2$ ?대?濡?$A = 1.5x^2 + xy + 0.5y^2$\n$(A+B) - (A-B) = 2B = x^2 - 4xy + 5y^2$ ?대?濡?$B = 0.5x^2 - 2xy + 2.5y^2$\n$2A - 3B = (3x^2 + 2xy + y^2) - (1.5x^2 - 6xy + 7.5y^2) = 1.5x^2 + 8xy - 6.5y^2$ ?낅땲??\n?대? $y$??????대┝李⑥닚?쇰줈 ?곕㈃ $-6.5y^2 + 8xy + 1.5x^2$ ???⑸땲??' },
-    7: { type: 'concept', conceptText: '媛쒕뀗4???ㅽ빆?앹쓽 怨깆뀍?낅땲??\n癒쇱? 吏?섎쾿移숈쓣 ?댁슜??怨깊븯??諛⑹떇???쎌뼱蹂댁꽭??\n洹몃떎???ㅽ빆?앹쓽 怨깆뀍? 吏?섎쾿移숆낵 遺꾨같踰뺤튃???댁슜???꾧컻????n媛숈? ??겮由?紐⑥븘???뺣━?쒕떎???먮쫫?쇰줈 ?댄빐?섎㈃ ?⑸땲??\n吏덈Ц???덉쑝硫??섏꽭??' },
-    8: { type: 'concept', conceptText: '媛쒕뀗5??怨깆뀍 怨듭떇?낅땲??\n?ш린?쒕??곕뒗 怨듭떇???몄슦??寃껋씠 ?꾨땲??援ъ“濡??댄빐?댁빞 ?⑸땲??\n$(a+b)$???쒓낢? 移몄씠 ??媛쒖씠怨?媛?移몄뿉 $a$? $b$瑜??ｌ뼱 紐⑤뱺 寃쎌슦瑜?怨깊븯硫??⑸땲??\n?대윴 諛⑹떇?쇰줈 ?쎌뼱蹂닿퀬 ?댄빐?대낫?몄슂.' }
+    3: { type: 'concept', conceptText: '媛쒕뀗3?€ ?ъ슦?덇퉴 ?쎌뼱蹂닿퀬 ?댄빐?대낫?몄슂. 吏덈Ц ?덉쑝硫??섏꽭??' },
+    4: { type: 'problem', problemText: '?좏삎?곗뒿 1. ?ㅽ빆??$A = x^3 - 2x^2 + 3x - 1$, $B = 2x^2 - x + 4$ ???€?섏뿬 $A - 2B$ 瑜?媛꾨떒???섏떆??', hintText: '?뚰듃: $A - 2B$???앹뿉 吏곸젒 ?€?낇븯???€?대낫?몄슂.', solutionText: '?€??\n$A - 2B = (x^3 - 2x^2 + 3x - 1) - 2(2x^2 - x + 4)$\n$= x^3 - 2x^2 + 3x - 1 - 4x^2 + 2x - 8$\n$= -3x^3 + 5x - 9$ ?낅땲??' },
+    5: { type: 'problem', problemText: '?꾩닔?좏삎 2. ?ㅼ쓬 ?앹쓣 ?꾧컻?섏떆?? $(x+2)(x^2-2x+4)$', hintText: '?뚰듃: 怨듭떇 $(a+b)(a^2-ab+b^2) = a^3+b^3$ 援ъ“瑜??앷컖?대낫?몄슂.', solutionText: '?€??\n$x$ ?먮━??$x$, $2$ ?먮━??$b$瑜??ｌ쑝硫?$(x+2)(x^2-2x+2^2)$?대?濡?n怨깆뀍怨듭떇???섑빐 $x^3 + 2^3 = x^3 + 8$ ???⑸땲??' },
+    6: { type: 'problem', problemText: '???ㅽ빆??$A$, $B$???€?섏뿬 $A+B=2x^2-xy+3y^2$, $A-B=x^2+3xy-2y^2$????$2A-3B$瑜?$y$???€???대┝李⑥닚?쇰줈 ?섑??댁떆??', hintText: '?뚰듃: $A+B$?€ $A-B$瑜??댁슜??$A$?€ $B$瑜??곕┰?댁꽌 援ы븳 ??$2A-3B$???앹쓣 ?€?낇빐蹂댁꽭??', solutionText: '?€??\n$(A+B) + (A-B) = 2A = 3x^2 + 2xy + y^2$ ?대?濡?$A = 1.5x^2 + xy + 0.5y^2$\n$(A+B) - (A-B) = 2B = x^2 - 4xy + 5y^2$ ?대?濡?$B = 0.5x^2 - 2xy + 2.5y^2$\n$2A - 3B = (3x^2 + 2xy + y^2) - (1.5x^2 - 6xy + 7.5y^2) = 1.5x^2 + 8xy - 6.5y^2$ ?낅땲??\n?대? $y$???€???대┝李⑥닚?쇰줈 ?곕㈃ $-6.5y^2 + 8xy + 1.5x^2$ ???⑸땲??' },
+    7: { type: 'concept', conceptText: '媛쒕뀗4???ㅽ빆?앹쓽 怨깆뀍?낅땲??\n癒쇱? 吏€?섎쾿移숈쓣 ?댁슜??怨깊븯??諛⑹떇???쎌뼱蹂댁꽭??\n洹몃떎???ㅽ빆?앹쓽 怨깆뀍?€ 吏€?섎쾿移숆낵 遺꾨같踰뺤튃???댁슜???꾧컻????n媛숈? ??겮由?紐⑥븘???뺣━?쒕떎???먮쫫?쇰줈 ?댄빐?섎㈃ ?⑸땲??\n吏덈Ц???덉쑝硫??섏꽭??' },
+    8: { type: 'concept', conceptText: '媛쒕뀗5??怨깆뀍 怨듭떇?낅땲??\n?ш린?쒕??곕뒗 怨듭떇???몄슦??寃껋씠 ?꾨땲??援ъ“濡??댄빐?댁빞 ?⑸땲??\n$(a+b)$???쒓낢?€ 移몄씠 ??媛쒖씠怨?媛?移몄뿉 $a$?€ $b$瑜??ｌ뼱 紐⑤뱺 寃쎌슦瑜?怨깊븯硫??⑸땲??\n?대윴 諛⑹떇?쇰줈 ?쎌뼱蹂닿퀬 ?댄빐?대낫?몄슂.' }
   };
 
   const handleNextSlide = () => {
@@ -426,11 +488,16 @@ genericBlocked=true`);
     }
   }, []);
 
-  const mode = currentTeacher?.mode || currentTeacher?.contentProfile || 'BASE';
+  let mode = currentTeacher?.mode || currentTeacher?.contentProfile || 'BASE';
+  const isEngTeacherInfo = currentSubject === 'eng' || currentSubject === 'english' || currentSubject === '영어';
+  const hasEngSSOTInfo = currentTeacher && (currentTeacher.routeTitle || currentTeacher.unitTitle || currentTeacher.contentRules || currentTeacher.listeningRules || currentTeacher.features || currentTeacher.sessionQueue);
+  
+  if (isEngTeacherInfo && hasEngSSOTInfo && (!mode || mode === 'BASE' || mode === 'GROWTH')) {
+     mode = 'ENG_SSOT';
+     console.log('[MODE FROM SSOT]');
+  }
 
-  console.log(`[MODE CHECK]
-teacher=${currentTeacher?.name}
-mode=${mode}`);
+  console.log(`[MODE CHECK]\nteacher=${currentTeacher?.name}\nrawMode=${currentTeacher?.mode || currentTeacher?.contentProfile || 'BASE'}\nfinalMode=${mode}\nunitTitle=${unit}`);
   // RUNTIME INPUT 로그
   // console.log('[Classroom] RUNTIME INPUT...');
   const currentPhase = studentState.lessonPhase;
@@ -453,7 +520,7 @@ mode=${mode}`);
     level,
     teacher: currentTeacher,
     studyMode: mode,
-    forceNew: location.state?.forceNew === true || pendingResetRef.current,
+    isDirectLoad: location.state?.isDirectLoad === true,
     studentState,
     messages,
     onPhaseRecommend: handlePhaseRecommend,
@@ -644,50 +711,34 @@ generated_questions=5`);
     if (!sessionInfo || !currentTeacher || !currentSubject || !session) return;
 
     if (!currentTeacher.hasHomeworkCheck) {
-      console.error("?숈젣 寃???쒖뒪??誘몄뿰寃?teacher"); return;
+      console.error("?숈젣 寃€???쒖뒪??誘몄뿰寃?teacher"); return;
     }
 
-    if (!isLessonStarted && !loading) {
-      if (!showUploadPrompt) {
-        const normalizedSubject = String(currentSubject || '')
-  .trim()
-  .toLowerCase();
-
-const englishOrScienceSubjects = new Set([
-  'eng',
-  'english',
-  'physics',
-  'chemistry',
-  'biology',
-  'earthscience',
-  'earth_science',
-  'science',
-  'sci',
-]);
-
-const isEnglishOrScience = englishOrScienceSubjects.has(normalizedSubject);
-        if (isEnglishOrScience && !location.state?.isResume && session.messages?.length === 0) {
-           setShowUploadPrompt(true);
-           if (ttsEnabled) {
-             speakText("?ㅻ뒛 ?숆탳?먯꽌 諛쏆? ?꾨┛?몃Ъ???덉쑝硫??ш린 ?낅줈?쒗빐 二쇱꽭?? ???꾨┛??湲곕컲?쇰줈 ?쒗뿕 ?鍮꾨? ?꾩??쒕┫寃뚯슂.", { voice: getVoiceForTeacher(currentTeacher), subject: currentSubject });
-           }
-           return;
-        }
+    if (!isLessonStarted && !loading && !showUploadPrompt && session.messages?.length === 0) {
+      if (currentTeacher?.hasHomework === true) {
+         if (ttsEnabled) {
+           speakText("오늘은 수업 전에 숙제를 먼저 검사할게요. 해온 숙제가 있다면 업로드해주세요.", { voice: getVoiceForTeacher(currentTeacher), subject: currentSubject });
+         }
       } else {
-        return; // wait for upload prompt decision
+         if (ttsEnabled) {
+           speakText("오늘은 이전 숙제가 없네요. 바로 오늘 수업을 시작해볼까요?", { voice: getVoiceForTeacher(currentTeacher), subject: currentSubject });
+         }
       }
+      setShowUploadPrompt(true);
+      return;
+    } else if (showUploadPrompt || loading) {
+        return; // wait for upload prompt decision
+    }
 
-      setIsLessonStarted(true); // 以묐났 ?ㅽ뻾 諛⑹?
+    if (!isLessonStarted) {
+      setIsLessonStarted(true); // 중복 실행 방지
       
-
       // [cleaned comment]
       if (session.messages?.length > 0 && messages.length === 0) {
         setMessages(session.messages);
       }
 
-      // Resume ?멸?? (?⑥닚 蹂듦?)
       if (location.state?.isResume) {
-        // [cleaned comment]
         setTeacherState('idle');
         return;
       }
@@ -746,7 +797,7 @@ const isEnglishOrScience = englishOrScienceSubjects.has(normalizedSubject);
     if (isMathSlideMode) {
       setLoading(true);
       try {
-         const currentImageUrl = `/assets/${String(currentSlideIndex).padStart(3, '0')}.png`;
+         const currentImageUrl = `/assets/${String(currentSlideIndex).padStart(3, '0')}.webp`;
 
          payloadMessages = [
            {
@@ -958,36 +1009,57 @@ phase=${currentPhase}
 mode=${mode}
 teacherSubject=${currentTeacher?.subject || currentSubject}`);
 
-  const UploadPrompt = () => {
+    const HomeworkGate = () => {
     if (!showUploadPrompt) return null;
+    
+    // Simulate homework existence logic (in a real app, this might check a backend or user profile)
+    // For demo purposes, we can assume true if teacher hasHomework property exists.
+    const hasPriorHomework = currentTeacher?.hasHomework === true;
+
     return (
       <div style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, background: 'rgba(0,0,0,0.85)', zIndex: 10000, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-        <div style={{ background: '#1e1e2e', padding: '3rem', borderRadius: '20px', border: '2px solid #3b82f6', textAlign: 'center', maxWidth: '500px', boxShadow: '0 10px 30px rgba(0,0,0,0.5)' }}>
-          <h2 style={{ color: 'white', marginBottom: '1rem', fontSize: '1.8rem', fontWeight: 'bold' }}>숙제 검사 결과 업로드</h2>
-          <p style={{ color: '#a1a1aa', marginBottom: '2.5rem', lineHeight: '1.5', fontSize: '1.05rem' }}>
-            오늘 수업에서 받은 숙제가 있으면 지금 업로드해 주세요.<br/>
-            <strong style={{ color: '#60a5fa' }}>멘토스 학습 요약</strong>이 즉시 문서를 분석해서<br/>
-            숙제를 기반으로 맞춤형 시험 준비를 자동 설계합니다.
-          </p>
+        <div style={{ background: '#1e1e2e', padding: '3rem', borderRadius: '20px', border: '2px solid #3b82f6', textAlign: 'center', maxWidth: '500px', boxShadow: '0 10px 30px rgba(0,0,0,0.5)', width: '90%' }}>
           
-          {uploading ? (
-            <div style={{ padding: '2rem 0', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '1rem' }}>
-              <div className="spinner" style={{ width: '40px', height: '40px', border: '4px solid rgba(59,130,246,0.3)', borderTopColor: '#3b82f6', borderRadius: '50%', animation: 'spin 1s linear infinite' }}></div>
-              <div style={{ color: '#3b82f6', fontWeight: 'bold', fontSize: '1.2rem' }}>문서 분석 및 문제 생성 중...</div>
-              <style>{`@keyframes spin { to { transform: rotate(360deg); } }`}</style>
-            </div>
+          {hasPriorHomework ? (
+            <>
+              <h2 style={{ color: 'white', marginBottom: '1rem', fontSize: '1.8rem', fontWeight: 'bold' }}>숙제 검사 게이트</h2>
+              <p style={{ color: '#a1a1aa', marginBottom: '2.5rem', lineHeight: '1.5', fontSize: '1.05rem' }}>
+                이전 수업에서 부여된 숙제가 존재합니다.<br/>
+                <strong style={{ color: '#60a5fa' }}>숙제를 업로드</strong>하시면 AI가 즉각 평가 및 점검을 진행합니다.
+              </p>
+              
+              {uploading ? (
+                <div style={{ padding: '2rem 0', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '1rem' }}>
+                  <div className="spinner" style={{ width: '40px', height: '40px', border: '4px solid rgba(59,130,246,0.3)', borderTopColor: '#3b82f6', borderRadius: '50%', animation: 'spin 1s linear infinite' }}></div>
+                  <div style={{ color: '#3b82f6', fontWeight: 'bold', fontSize: '1.2rem' }}>숙제 채점 및 피드백 생성 중...</div>
+                  <style>{`@keyframes spin { to { transform: rotate(360deg); } }`}</style>
+                </div>
+              ) : (
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+                  <button className="btn-primary" onClick={() => handleStartPrintMode('pdf')} style={{ background: '#3b82f6', color: 'white', padding: '1rem', borderRadius: '12px', fontWeight: 'bold', border: 'none', cursor: 'pointer', fontSize: '1.1rem', transition: 'all 0.2s', boxShadow: '0 4px 10px rgba(59,130,246,0.3)' }}>PDF 파일 업로드</button>
+                  <button onClick={() => handleStartPrintMode('image')} style={{ background: '#10b981', color: 'white', padding: '1rem', borderRadius: '12px', fontWeight: 'bold', border: 'none', cursor: 'pointer', fontSize: '1.1rem', transition: 'all 0.2s', boxShadow: '0 4px 10px rgba(16,185,129,0.3)' }}>숙제 사진 촬영 / 이미지 업로드</button>
+                  <button onClick={handleSkipUpload} style={{ background: 'transparent', color: '#a1a1aa', padding: '1rem', borderRadius: '12px', border: '2px solid #52525b', cursor: 'pointer', fontSize: '1rem', marginTop: '1rem', transition: 'all 0.2s' }}>제출 건너뛰기</button>
+                </div>
+              )}
+            </>
           ) : (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-              <button className="btn-primary" onClick={() => handleStartPrintMode('pdf')} style={{ background: '#3b82f6', color: 'white', padding: '1rem', borderRadius: '12px', fontWeight: 'bold', border: 'none', cursor: 'pointer', fontSize: '1.1rem', transition: 'all 0.2s', boxShadow: '0 4px 10px rgba(59,130,246,0.3)' }}>PDF 파일 업로드</button>
-              <button onClick={() => handleStartPrintMode('image')} style={{ background: '#10b981', color: 'white', padding: '1rem', borderRadius: '12px', fontWeight: 'bold', border: 'none', cursor: 'pointer', fontSize: '1.1rem', transition: 'all 0.2s', boxShadow: '0 4px 10px rgba(16,185,129,0.3)' }}>사진 촬영 / 이미지 업로드</button>
-              <button onClick={handleSkipUpload} style={{ background: 'transparent', color: '#a1a1aa', padding: '1rem', borderRadius: '12px', border: '2px solid #52525b', cursor: 'pointer', fontSize: '1rem', marginTop: '1rem', transition: 'all 0.2s' }}>없어요 (기본 커리큘럼으로 수업 시작)</button>
-            </div>
+            <>
+              <h2 style={{ color: 'white', marginBottom: '1rem', fontSize: '1.8rem', fontWeight: 'bold' }}>숙제 검사 게이트</h2>
+              <div style={{ color: '#f87171', padding: '1.5rem', background: 'rgba(239,68,68,0.1)', borderRadius: '12px', marginBottom: '2rem', fontSize: '1.2rem', fontWeight: 'bold' }}>
+                제출할 숙제가 없습니다
+              </div>
+              <button 
+                onClick={handleSkipUpload} 
+                style={{ background: 'linear-gradient(to right, #8b5cf6, #3b82f6)', color: 'white', padding: '1rem 2rem', borderRadius: '12px', border: 'none', cursor: 'pointer', fontSize: '1.1rem', fontWeight: 'bold', transition: 'all 0.2s', boxShadow: '0 4px 15px rgba(139,92,246,0.4)', width: '100%' }}
+              >
+                오늘 수업으로 바로 시작
+              </button>
+            </>
           )}
         </div>
       </div>
     );
   };
-
   const MathSlide = () => (
         <div className="unified-math-panel glass-panel" style={{ display: 'flex', flexDirection: 'column', height: '90vh', borderRadius: '20px', overflow: 'hidden' }}>
           
@@ -1000,7 +1072,7 @@ teacherSubject=${currentTeacher?.subject || currentSubject}`);
             
             <div style={{ position: 'relative', height: '100%', display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
               <img 
-                src={`/math_images/polynomial/${currentSlideIndex.toString().padStart(2, '0')}.png`} 
+                src={`/math_images/polynomial/${currentSlideIndex.toString().padStart(2, '0')}.webp`} 
                 alt={`Slide ${currentSlideIndex}`} 
                 style={{ maxWidth: '100%', maxHeight: '100%', objectFit: 'contain', display: 'block', borderRadius: '12px' }} 
                 onError={(e) => { e.target.style.display = 'none'; e.target.parentNode.innerHTML += '<div style="color:red">이미지 로드 실패 (경로 오류)</div>'; }}
@@ -1242,7 +1314,7 @@ teacherSubject=${currentTeacher?.subject || currentSubject}`);
             </div>
 
             <div className="chat-messages">
-              {currentPhase === 'hearing' && (
+              {currentPhase === 'hearing' && !isEngEnv && (
                 <div style={{ padding: '2rem', background: '#f5f3ff', borderRadius: '12px', marginBottom: '1rem', textAlign: 'center', border: '2px solid #8b5cf6' }}>
                   <h3 style={{ color: '#6d28d9', marginBottom: '1rem' }}>🎧 Listening Practice</h3>
                   <div style={{ display: 'flex', justifyContent: 'center', gap: '1rem', alignItems: 'center' }}>
@@ -1268,7 +1340,7 @@ teacherSubject=${currentTeacher?.subject || currentSubject}`);
                   <p style={{ marginTop: '1rem', fontSize: '0.9rem', color: '#6b7280' }}>선생님의 질문에 잘 듣고 이해해주세요!</p>
                 </div>
               )}
-              {currentPhase === 'vocab' && (
+              {currentPhase === 'vocab' && !isEngEnv && (
                 <div style={{ padding: '2rem', background: '#ecfdf5', borderRadius: '12px', marginBottom: '1rem', textAlign: 'center', border: '2px solid #10b981', overflow: 'hidden', position: 'relative' }}>
                   {['4','5','6','F'].some(grade => level.includes(grade)) ? (
                     // VeniceWordTest (4~6?깃툒)
@@ -1505,36 +1577,47 @@ teacherSubject=${currentTeacher?.subject || currentSubject}`);
           </div>
   );
 
-  if (isWhiteFocusMode) {
-    return (
-      <>
-        <UploadPrompt />
-        <div className="classroom-layout" style={{ gridTemplateColumns: '1fr 350px', marginTop: '10px' }}>
-          <WhiteFocusMode subject={currentSubject} teacher={currentTeacher} onClose={() => setIsWhiteFocusMode(false)} />
-          <TeacherPanel />
-        </div>
-      </>
-    );
-  }
+  const renderRouter = () => {
+    switch (currentQueuePhase) {
+      case 'vocab':
+      case 'reading':
+        if (isWhiteFocusMode) {
+          return (
+            <div className="classroom-layout" style={{ gridTemplateColumns: '1fr 350px', marginTop: '10px' }}>
+              <WhiteFocusMode subject={currentSubject} teacher={currentTeacher} onClose={() => setIsWhiteFocusMode(false)} />
+              <TeacherPanel />
+            </div>
+          );
+        }
+        return (
+          <div className="classroom-layout" style={{ gridTemplateColumns: '1fr 350px', marginTop: '10px' }}>
+            <NormalClassroom />
+            <TeacherPanel />
+          </div>
+        );
+      case 'concept':
+      case 'problem':
+        return (
+          <div className="classroom-layout" style={{ gridTemplateColumns: '1fr', marginTop: '10px' }}>
+            <MathSlide />
+          </div>
+        );
+      default: return null;
+    }
+  };
 
-  if (isMathSlideMode) {
-    return (
-      <>
-        <UploadPrompt />
-        <div className="classroom-layout" style={{ gridTemplateColumns: '1fr', marginTop: '10px' }}>
-          <MathSlide />
-        </div>
-      </>
-    );
-  }
+  useEffect(() => {
+    if (showUploadPrompt) {
+      console.log("[RENDER: HOMEWORK] 게이트 활성화 상태");
+    } else {
+      console.log("[RENDER: SESSION] SSOT 챗베이스 실제 수업 세션 렌더링 중, phase:", currentQueuePhase);
+    }
+  }, [showUploadPrompt, currentQueuePhase]);
 
   return (
     <>
-      <UploadPrompt />
-      <div className="classroom-layout" style={{ gridTemplateColumns: '1fr 350px', marginTop: '10px' }}>
-        <NormalClassroom />
-        <TeacherPanel />
-      </div>
+      <HomeworkGate />
+      {renderRouter()}
     </>
   );
 }

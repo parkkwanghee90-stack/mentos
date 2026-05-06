@@ -1,0 +1,887 @@
+# English Lesson Review Summary
+
+- Total Lessons: 32
+- Pass: 0
+- Fail: 32
+
+## Failed Details
+### h_eng1 (W1 L1)
+- listening item[0] missing choices, answer, or explanation
+- listening item[1] missing choices, answer, or explanation
+- listening item[2] missing choices, answer, or explanation
+- listening item[3] missing choices, answer, or explanation
+- listening item[4] missing choices, answer, or explanation
+- listening item[5] missing choices, answer, or explanation
+- listening item[6] missing choices, answer, or explanation
+- listening item[7] missing choices, answer, or explanation
+- listening item[8] missing choices, answer, or explanation
+- listening item[9] missing choices, answer, or explanation
+- listening item[10] missing choices, answer, or explanation
+- listening item[11] missing choices, answer, or explanation
+- listening item[12] missing choices, answer, or explanation
+- listening item[13] missing choices, answer, or explanation
+- listening item[14] missing choices, answer, or explanation
+- listening homework must explicitly be >= 10 items
+- vocab homework must explicitly be >= 10 items
+
+### h_eng1 (W1 L2)
+- listening item[0] missing choices, answer, or explanation
+- listening item[1] missing choices, answer, or explanation
+- listening item[2] missing choices, answer, or explanation
+- listening item[3] missing choices, answer, or explanation
+- listening item[4] missing choices, answer, or explanation
+- listening item[5] missing choices, answer, or explanation
+- listening item[6] missing choices, answer, or explanation
+- listening item[7] missing choices, answer, or explanation
+- listening item[8] missing choices, answer, or explanation
+- listening item[9] missing choices, answer, or explanation
+- listening item[10] missing choices, answer, or explanation
+- listening item[11] missing choices, answer, or explanation
+- listening item[12] missing choices, answer, or explanation
+- listening item[13] missing choices, answer, or explanation
+- listening item[14] missing choices, answer, or explanation
+- listening homework must explicitly be >= 10 items
+- vocab homework must explicitly be >= 10 items
+
+### h_eng1 (W2 L1)
+- reading passage[2] has only 4 sentences (minimum 5 required)
+- reading passage[7] has only 4 sentences (minimum 5 required)
+- listening item[0] script has only 4 turns (minimum 6 required)
+- listening item[0] missing choices, answer, or explanation
+- listening item[1] script has only 4 turns (minimum 6 required)
+- listening item[1] missing choices, answer, or explanation
+- listening item[2] script has only 4 turns (minimum 6 required)
+- listening item[2] missing choices, answer, or explanation
+- listening item[3] script has only 4 turns (minimum 6 required)
+- listening item[3] missing choices, answer, or explanation
+- listening item[4] script has only 4 turns (minimum 6 required)
+- listening item[4] missing choices, answer, or explanation
+- listening item[5] script has only 2 turns (minimum 6 required)
+- listening item[5] missing choices, answer, or explanation
+- listening item[6] script has only 2 turns (minimum 6 required)
+- listening item[6] missing choices, answer, or explanation
+- listening item[7] script has only 2 turns (minimum 6 required)
+- listening item[7] missing choices, answer, or explanation
+- listening item[8] script has only 2 turns (minimum 6 required)
+- listening item[8] missing choices, answer, or explanation
+- listening item[9] script has only 2 turns (minimum 6 required)
+- listening item[9] missing choices, answer, or explanation
+- listening item[10] script has only 4 turns (minimum 6 required)
+- listening item[10] missing choices, answer, or explanation
+- listening item[11] script has only 4 turns (minimum 6 required)
+- listening item[11] missing choices, answer, or explanation
+- listening item[12] script has only 4 turns (minimum 6 required)
+- listening item[12] missing choices, answer, or explanation
+- listening item[13] script has only 4 turns (minimum 6 required)
+- listening item[13] missing choices, answer, or explanation
+- listening item[14] script has only 4 turns (minimum 6 required)
+- listening item[14] missing choices, answer, or explanation
+- listening homework must explicitly be >= 10 items
+- vocab homework must explicitly be >= 10 items
+
+### h_eng1 (W2 L2)
+- reading passage[1] has only 4 sentences (minimum 5 required)
+- reading passage[2] has only 4 sentences (minimum 5 required)
+- reading passage[3] has only 4 sentences (minimum 5 required)
+- reading passage[4] has only 4 sentences (minimum 5 required)
+- reading passage[5] has only 4 sentences (minimum 5 required)
+- reading passage[6] has only 3 sentences (minimum 5 required)
+- reading passage[7] has only 4 sentences (minimum 5 required)
+- reading passage[8] has only 4 sentences (minimum 5 required)
+- reading passage[9] has only 3 sentences (minimum 5 required)
+- listening item[0] script has only 2 turns (minimum 6 required)
+- listening item[0] missing choices, answer, or explanation
+- listening item[1] script has only 2 turns (minimum 6 required)
+- listening item[1] missing choices, answer, or explanation
+- listening item[2] script has only 2 turns (minimum 6 required)
+- listening item[2] missing choices, answer, or explanation
+- listening item[3] script has only 2 turns (minimum 6 required)
+- listening item[3] missing choices, answer, or explanation
+- listening item[4] script has only 2 turns (minimum 6 required)
+- listening item[4] missing choices, answer, or explanation
+- listening item[5] script has only 4 turns (minimum 6 required)
+- listening item[5] missing choices, answer, or explanation
+- listening item[6] script has only 4 turns (minimum 6 required)
+- listening item[6] missing choices, answer, or explanation
+- listening item[7] script has only 4 turns (minimum 6 required)
+- listening item[7] missing choices, answer, or explanation
+- listening item[8] script has only 4 turns (minimum 6 required)
+- listening item[8] missing choices, answer, or explanation
+- listening item[9] script has only 4 turns (minimum 6 required)
+- listening item[9] missing choices, answer, or explanation
+- listening item[10] script has only 4 turns (minimum 6 required)
+- listening item[10] missing choices, answer, or explanation
+- listening item[11] script has only 4 turns (minimum 6 required)
+- listening item[11] missing choices, answer, or explanation
+- listening item[12] script has only 4 turns (minimum 6 required)
+- listening item[12] missing choices, answer, or explanation
+- listening item[13] script has only 4 turns (minimum 6 required)
+- listening item[13] missing choices, answer, or explanation
+- listening item[14] script has only 4 turns (minimum 6 required)
+- listening item[14] missing choices, answer, or explanation
+- listening homework must explicitly be >= 10 items
+- vocab homework must explicitly be >= 10 items
+
+### h_eng2 (W1 L1)
+- reading question count or passage count < 10
+- reading passage[0] has only 5 sentences (minimum 6 required)
+- reading passage[1] has only 5 sentences (minimum 6 required)
+- reading passage[2] has only 5 sentences (minimum 6 required)
+- reading passage[3] has only 5 sentences (minimum 6 required)
+- reading passage[4] has only 4 sentences (minimum 6 required)
+- reading passage[5] has only 5 sentences (minimum 6 required)
+- reading passage[6] has only 5 sentences (minimum 6 required)
+- listening question/item count < 10
+- listening item[0] script has only 3 turns (minimum 6 required)
+- listening item[0] missing choices, answer, or explanation
+- listening item[1] script has only 3 turns (minimum 6 required)
+- listening item[1] missing choices, answer, or explanation
+- listening item[2] script has only 3 turns (minimum 6 required)
+- listening item[2] missing choices, answer, or explanation
+- listening item[3] script has only 3 turns (minimum 6 required)
+- listening item[3] missing choices, answer, or explanation
+- listening item[4] script has only 3 turns (minimum 6 required)
+- listening item[4] missing choices, answer, or explanation
+- listening item[5] script has only 5 turns (minimum 6 required)
+- listening item[5] missing choices, answer, or explanation
+- listening item[6] script has only 5 turns (minimum 6 required)
+- listening item[6] missing choices, answer, or explanation
+- reading homework must explicitly be >= 10 items
+- listening homework must explicitly be >= 10 items
+- vocab homework must explicitly be >= 10 items
+
+### h_eng2 (W1 L2)
+- reading question count or passage count < 10
+- reading passage[0] has only 4 sentences (minimum 6 required)
+- reading passage[1] has only 3 sentences (minimum 6 required)
+- reading passage[2] has only 4 sentences (minimum 6 required)
+- reading passage[3] has only 3 sentences (minimum 6 required)
+- reading passage[4] has only 3 sentences (minimum 6 required)
+- reading passage[5] has only 5 sentences (minimum 6 required)
+- listening question/item count < 10
+- listening item[0] script has only 2 turns (minimum 6 required)
+- listening item[0] missing choices, answer, or explanation
+- listening item[1] script has only 3 turns (minimum 6 required)
+- listening item[1] missing choices, answer, or explanation
+- listening item[2] script has only 3 turns (minimum 6 required)
+- listening item[2] missing choices, answer, or explanation
+- listening item[3] script has only 2 turns (minimum 6 required)
+- listening item[3] missing choices, answer, or explanation
+- listening item[4] script has only 2 turns (minimum 6 required)
+- listening item[4] missing choices, answer, or explanation
+- listening item[5] missing choices, answer, or explanation
+- listening item[6] missing choices, answer, or explanation
+- reading homework must explicitly be >= 10 items
+- listening homework must explicitly be >= 10 items
+- vocab homework must explicitly be >= 10 items
+
+### h_eng2 (W2 L1)
+- reading question count or passage count < 10
+- reading passage[0] has only 4 sentences (minimum 6 required)
+- reading passage[1] has only 4 sentences (minimum 6 required)
+- reading passage[2] has only 4 sentences (minimum 6 required)
+- reading passage[3] has only 4 sentences (minimum 6 required)
+- reading passage[4] has only 4 sentences (minimum 6 required)
+- reading passage[5] has only 5 sentences (minimum 6 required)
+- reading passage[6] has only 5 sentences (minimum 6 required)
+- listening question/item count < 10
+- listening item[0] script has only 3 turns (minimum 6 required)
+- listening item[0] missing choices, answer, or explanation
+- listening item[1] script has only 3 turns (minimum 6 required)
+- listening item[1] missing choices, answer, or explanation
+- listening item[2] script has only 3 turns (minimum 6 required)
+- listening item[2] missing choices, answer, or explanation
+- listening item[3] script has only 3 turns (minimum 6 required)
+- listening item[3] missing choices, answer, or explanation
+- listening item[4] script has only 3 turns (minimum 6 required)
+- listening item[4] missing choices, answer, or explanation
+- listening item[5] script has only 2 turns (minimum 6 required)
+- listening item[5] missing choices, answer, or explanation
+- listening item[6] script has only 2 turns (minimum 6 required)
+- listening item[6] missing choices, answer, or explanation
+- reading homework must explicitly be >= 10 items
+- listening homework must explicitly be >= 10 items
+- vocab homework must explicitly be >= 10 items
+
+### h_eng2 (W2 L2)
+- reading question count or passage count < 10
+- reading passage[0] has only 4 sentences (minimum 6 required)
+- reading passage[1] has only 4 sentences (minimum 6 required)
+- reading passage[2] has only 3 sentences (minimum 6 required)
+- reading passage[3] has only 2 sentences (minimum 6 required)
+- reading passage[4] has only 3 sentences (minimum 6 required)
+- listening question/item count < 10
+- listening item[0] script has only 3 turns (minimum 6 required)
+- listening item[0] missing choices, answer, or explanation
+- listening item[1] script has only 3 turns (minimum 6 required)
+- listening item[1] missing choices, answer, or explanation
+- listening item[2] script has only 3 turns (minimum 6 required)
+- listening item[2] missing choices, answer, or explanation
+- listening item[3] script has only 3 turns (minimum 6 required)
+- listening item[3] missing choices, answer, or explanation
+- listening item[4] script has only 3 turns (minimum 6 required)
+- listening item[4] missing choices, answer, or explanation
+- listening item[5] missing choices, answer, or explanation
+- listening item[6] missing choices, answer, or explanation
+- reading homework must explicitly be >= 10 items
+- listening homework must explicitly be >= 10 items
+- vocab homework must explicitly be >= 10 items
+
+### h_eng3 (W1 L1)
+- reading question count or passage count < 10
+- reading passage[1] has only 4 sentences (minimum 5 required)
+- reading passage[3] has only 3 sentences (minimum 5 required)
+- reading passage[4] has only 4 sentences (minimum 5 required)
+- listening question/item count < 10
+- listening item[0] script has only 2 turns (minimum 6 required)
+- listening item[0] missing choices, answer, or explanation
+- listening item[1] script has only 2 turns (minimum 6 required)
+- listening item[1] missing choices, answer, or explanation
+- listening item[2] script has only 2 turns (minimum 6 required)
+- listening item[2] missing choices, answer, or explanation
+- listening item[3] script has only 2 turns (minimum 6 required)
+- listening item[3] missing choices, answer, or explanation
+- listening item[4] script has only 2 turns (minimum 6 required)
+- listening item[4] missing choices, answer, or explanation
+- listening item[5] missing choices, answer, or explanation
+- reading homework must explicitly be >= 10 items
+- listening homework must explicitly be >= 10 items
+- vocab homework must explicitly be >= 10 items
+
+### h_eng3 (W1 L2)
+- reading question count or passage count < 10
+- reading passage[0] has only 2 sentences (minimum 5 required)
+- reading passage[1] has only 3 sentences (minimum 5 required)
+- reading passage[2] has only 2 sentences (minimum 5 required)
+- reading passage[3] has only 3 sentences (minimum 5 required)
+- reading passage[4] has only 3 sentences (minimum 5 required)
+- listening question/item count < 10
+- listening item[0] script has only 4 turns (minimum 6 required)
+- listening item[0] missing choices, answer, or explanation
+- listening item[1] script has only 4 turns (minimum 6 required)
+- listening item[1] missing choices, answer, or explanation
+- listening item[2] script has only 4 turns (minimum 6 required)
+- listening item[2] missing choices, answer, or explanation
+- listening item[3] script has only 4 turns (minimum 6 required)
+- listening item[3] missing choices, answer, or explanation
+- listening item[4] script has only 4 turns (minimum 6 required)
+- listening item[4] missing choices, answer, or explanation
+- listening item[5] missing choices, answer, or explanation
+- reading homework must explicitly be >= 10 items
+- listening homework must explicitly be >= 10 items
+- vocab homework must explicitly be >= 10 items
+
+### h_eng3 (W2 L1)
+- reading question count or passage count < 10
+- reading passage[0] has only 4 sentences (minimum 5 required)
+- reading passage[1] has only 3 sentences (minimum 5 required)
+- reading passage[2] has only 3 sentences (minimum 5 required)
+- reading passage[3] has only 3 sentences (minimum 5 required)
+- reading passage[4] has only 3 sentences (minimum 5 required)
+- listening question/item count < 10
+- listening item[0] script has only 2 turns (minimum 6 required)
+- listening item[0] missing choices, answer, or explanation
+- listening item[1] script has only 2 turns (minimum 6 required)
+- listening item[1] missing choices, answer, or explanation
+- listening item[2] script has only 2 turns (minimum 6 required)
+- listening item[2] missing choices, answer, or explanation
+- listening item[3] script has only 2 turns (minimum 6 required)
+- listening item[3] missing choices, answer, or explanation
+- listening item[4] script has only 2 turns (minimum 6 required)
+- listening item[4] missing choices, answer, or explanation
+- listening item[5] missing choices, answer, or explanation
+- reading homework must explicitly be >= 10 items
+- listening homework must explicitly be >= 10 items
+- vocab homework must explicitly be >= 10 items
+
+### h_eng3 (W2 L2)
+- reading question count or passage count < 10
+- reading passage[0] has only 3 sentences (minimum 5 required)
+- reading passage[1] has only 2 sentences (minimum 5 required)
+- reading passage[2] has only 2 sentences (minimum 5 required)
+- reading passage[3] has only 3 sentences (minimum 5 required)
+- reading passage[4] has only 2 sentences (minimum 5 required)
+- listening question/item count < 10
+- listening item[0] script has only 2 turns (minimum 6 required)
+- listening item[0] missing choices, answer, or explanation
+- listening item[1] script has only 2 turns (minimum 6 required)
+- listening item[1] missing choices, answer, or explanation
+- listening item[2] script has only 3 turns (minimum 6 required)
+- listening item[2] missing choices, answer, or explanation
+- listening item[3] script has only 3 turns (minimum 6 required)
+- listening item[3] missing choices, answer, or explanation
+- listening item[4] script has only 2 turns (minimum 6 required)
+- listening item[4] missing choices, answer, or explanation
+- listening item[5] missing choices, answer, or explanation
+- reading homework must explicitly be >= 10 items
+- listening homework must explicitly be >= 10 items
+- vocab homework must explicitly be >= 10 items
+
+### h_eng4 (W1 L1)
+- reading passage[0] has only 3 sentences (minimum 8 required)
+- reading passage[1] has only 3 sentences (minimum 8 required)
+- reading passage[2] has only 3 sentences (minimum 8 required)
+- reading passage[3] has only 3 sentences (minimum 8 required)
+- reading passage[4] has only 3 sentences (minimum 8 required)
+- reading passage[5] has only 3 sentences (minimum 8 required)
+- reading passage[6] has only 4 sentences (minimum 8 required)
+- reading passage[7] has only 3 sentences (minimum 8 required)
+- reading passage[8] has only 3 sentences (minimum 8 required)
+- reading passage[9] has only 3 sentences (minimum 8 required)
+- listening question/item count < 10
+- listening item[0] script has only 2 turns (minimum 6 required)
+- listening item[0] missing choices, answer, or explanation
+- listening item[1] script has only 2 turns (minimum 6 required)
+- listening item[1] missing choices, answer, or explanation
+- listening item[2] script has only 2 turns (minimum 6 required)
+- listening item[2] missing choices, answer, or explanation
+- listening item[3] script has only 2 turns (minimum 6 required)
+- listening item[3] missing choices, answer, or explanation
+- listening item[4] script has only 2 turns (minimum 6 required)
+- listening item[4] missing choices, answer, or explanation
+- listening item[5] script has only 4 turns (minimum 6 required)
+- listening item[5] missing choices, answer, or explanation
+- listening item[6] script has only 4 turns (minimum 6 required)
+- listening item[6] missing choices, answer, or explanation
+- listening item[7] script has only 4 turns (minimum 6 required)
+- listening item[7] missing choices, answer, or explanation
+- listening homework must explicitly be >= 10 items
+- vocab homework must explicitly be >= 10 items
+
+### h_eng4 (W1 L2)
+- reading question count or passage count < 10
+- listening question/item count < 10
+- listening item[0] missing choices, answer, or explanation
+- vocab words count < 15
+- vocab test questions count < 10
+- reading homework must explicitly be >= 10 items
+- listening homework must explicitly be >= 10 items
+- vocab homework must explicitly be >= 10 items
+
+### h_eng4 (W2 L1)
+- reading question count or passage count < 10
+- listening item[0] script has only 1 turns (minimum 6 required)
+- listening item[0] missing choices, answer, or explanation
+- listening item[1] script has only 1 turns (minimum 6 required)
+- listening item[1] missing choices, answer, or explanation
+- listening item[2] script has only 1 turns (minimum 6 required)
+- listening item[2] missing choices, answer, or explanation
+- listening item[3] script has only 1 turns (minimum 6 required)
+- listening item[3] missing choices, answer, or explanation
+- listening item[4] script has only 1 turns (minimum 6 required)
+- listening item[4] missing choices, answer, or explanation
+- listening item[5] script has only 1 turns (minimum 6 required)
+- listening item[5] missing choices, answer, or explanation
+- listening item[6] script has only 1 turns (minimum 6 required)
+- listening item[6] missing choices, answer, or explanation
+- listening item[7] script has only 1 turns (minimum 6 required)
+- listening item[7] missing choices, answer, or explanation
+- listening item[8] script has only 1 turns (minimum 6 required)
+- listening item[8] missing choices, answer, or explanation
+- listening item[9] script has only 1 turns (minimum 6 required)
+- listening item[9] missing choices, answer, or explanation
+- listening item[10] script has only 1 turns (minimum 6 required)
+- listening item[10] missing choices, answer, or explanation
+- listening item[11] script has only 1 turns (minimum 6 required)
+- listening item[11] missing choices, answer, or explanation
+- listening item[12] script has only 1 turns (minimum 6 required)
+- listening item[12] missing choices, answer, or explanation
+- listening item[13] script has only 1 turns (minimum 6 required)
+- listening item[13] missing choices, answer, or explanation
+- listening item[14] script has only 1 turns (minimum 6 required)
+- listening item[14] missing choices, answer, or explanation
+- listening item[15] script has only 1 turns (minimum 6 required)
+- listening item[15] missing choices, answer, or explanation
+- listening item[16] script has only 1 turns (minimum 6 required)
+- listening item[16] missing choices, answer, or explanation
+- listening item[17] script has only 1 turns (minimum 6 required)
+- listening item[17] missing choices, answer, or explanation
+- listening item[18] script has only 1 turns (minimum 6 required)
+- listening item[18] missing choices, answer, or explanation
+- listening item[19] script has only 1 turns (minimum 6 required)
+- listening item[19] missing choices, answer, or explanation
+- vocab test questions count < 10
+- homework key is missing
+
+### h_eng4 (W2 L2)
+- reading question count or passage count < 10
+- listening item[0] script has only 1 turns (minimum 6 required)
+- listening item[0] missing choices, answer, or explanation
+- listening item[1] script has only 1 turns (minimum 6 required)
+- listening item[1] missing choices, answer, or explanation
+- listening item[2] script has only 1 turns (minimum 6 required)
+- listening item[2] missing choices, answer, or explanation
+- listening item[3] script has only 1 turns (minimum 6 required)
+- listening item[3] missing choices, answer, or explanation
+- listening item[4] script has only 1 turns (minimum 6 required)
+- listening item[4] missing choices, answer, or explanation
+- listening item[5] script has only 1 turns (minimum 6 required)
+- listening item[5] missing choices, answer, or explanation
+- listening item[6] script has only 1 turns (minimum 6 required)
+- listening item[6] missing choices, answer, or explanation
+- listening item[7] script has only 1 turns (minimum 6 required)
+- listening item[7] missing choices, answer, or explanation
+- listening item[8] script has only 1 turns (minimum 6 required)
+- listening item[8] missing choices, answer, or explanation
+- listening item[9] script has only 1 turns (minimum 6 required)
+- listening item[9] missing choices, answer, or explanation
+- listening item[10] script has only 1 turns (minimum 6 required)
+- listening item[10] missing choices, answer, or explanation
+- listening item[11] script has only 1 turns (minimum 6 required)
+- listening item[11] missing choices, answer, or explanation
+- listening item[12] script has only 1 turns (minimum 6 required)
+- listening item[12] missing choices, answer, or explanation
+- listening item[13] script has only 1 turns (minimum 6 required)
+- listening item[13] missing choices, answer, or explanation
+- listening item[14] script has only 1 turns (minimum 6 required)
+- listening item[14] missing choices, answer, or explanation
+- listening item[15] script has only 1 turns (minimum 6 required)
+- listening item[15] missing choices, answer, or explanation
+- listening item[16] script has only 1 turns (minimum 6 required)
+- listening item[16] missing choices, answer, or explanation
+- listening item[17] script has only 1 turns (minimum 6 required)
+- listening item[17] missing choices, answer, or explanation
+- listening item[18] script has only 1 turns (minimum 6 required)
+- listening item[18] missing choices, answer, or explanation
+- listening item[19] script has only 1 turns (minimum 6 required)
+- listening item[19] missing choices, answer, or explanation
+- vocab test questions count < 10
+- homework key is missing
+
+### h_eng5 (W1 L1)
+- reading question count or passage count < 10
+- listening question/item count < 10
+- listening item[0] missing choices, answer, or explanation
+- vocab words count < 15
+- vocab test questions count < 10
+- reading homework must explicitly be >= 10 items
+- listening homework must explicitly be >= 10 items
+- vocab homework must explicitly be >= 10 items
+
+### h_eng5 (W1 L2)
+- reading question count or passage count < 10
+- listening question/item count < 10
+- listening item[0] missing choices, answer, or explanation
+- vocab words count < 15
+- vocab test questions count < 10
+- reading homework must explicitly be >= 10 items
+- listening homework must explicitly be >= 10 items
+- vocab homework must explicitly be >= 10 items
+
+### h_eng5 (W2 L1)
+- reading passage[0] has only 3 sentences (minimum 5 required)
+- reading passage[0] contains placeholder string
+- reading passage[1] has only 3 sentences (minimum 5 required)
+- reading passage[1] contains placeholder string
+- reading passage[2] has only 3 sentences (minimum 5 required)
+- reading passage[2] contains placeholder string
+- reading passage[3] has only 3 sentences (minimum 5 required)
+- reading passage[3] contains placeholder string
+- reading passage[4] has only 3 sentences (minimum 5 required)
+- reading passage[4] contains placeholder string
+- reading passage[5] has only 3 sentences (minimum 5 required)
+- reading passage[5] contains placeholder string
+- reading passage[6] has only 3 sentences (minimum 5 required)
+- reading passage[6] contains placeholder string
+- reading passage[7] has only 3 sentences (minimum 5 required)
+- reading passage[7] contains placeholder string
+- reading passage[8] has only 3 sentences (minimum 5 required)
+- reading passage[8] contains placeholder string
+- reading passage[9] has only 3 sentences (minimum 5 required)
+- reading passage[9] contains placeholder string
+- listening item[0] script has only 1 turns (minimum 6 required)
+- listening item[0] missing choices, answer, or explanation
+- listening item[1] script has only 1 turns (minimum 6 required)
+- listening item[1] missing choices, answer, or explanation
+- listening item[2] script has only 1 turns (minimum 6 required)
+- listening item[2] missing choices, answer, or explanation
+- listening item[3] script has only 1 turns (minimum 6 required)
+- listening item[3] missing choices, answer, or explanation
+- listening item[4] script has only 1 turns (minimum 6 required)
+- listening item[4] missing choices, answer, or explanation
+- listening item[5] script has only 1 turns (minimum 6 required)
+- listening item[5] missing choices, answer, or explanation
+- listening item[6] script has only 1 turns (minimum 6 required)
+- listening item[6] missing choices, answer, or explanation
+- listening item[7] script has only 1 turns (minimum 6 required)
+- listening item[7] missing choices, answer, or explanation
+- listening item[8] script has only 1 turns (minimum 6 required)
+- listening item[8] missing choices, answer, or explanation
+- listening item[9] script has only 1 turns (minimum 6 required)
+- listening item[9] missing choices, answer, or explanation
+- vocab test questions count < 10
+- homework key is missing
+
+### h_eng5 (W2 L2)
+- reading passage[0] has only 3 sentences (minimum 5 required)
+- reading passage[0] contains placeholder string
+- reading passage[1] has only 3 sentences (minimum 5 required)
+- reading passage[1] contains placeholder string
+- reading passage[2] has only 3 sentences (minimum 5 required)
+- reading passage[2] contains placeholder string
+- reading passage[3] has only 3 sentences (minimum 5 required)
+- reading passage[3] contains placeholder string
+- reading passage[4] has only 3 sentences (minimum 5 required)
+- reading passage[4] contains placeholder string
+- reading passage[5] has only 3 sentences (minimum 5 required)
+- reading passage[5] contains placeholder string
+- reading passage[6] has only 3 sentences (minimum 5 required)
+- reading passage[6] contains placeholder string
+- reading passage[7] has only 3 sentences (minimum 5 required)
+- reading passage[7] contains placeholder string
+- reading passage[8] has only 3 sentences (minimum 5 required)
+- reading passage[8] contains placeholder string
+- reading passage[9] has only 3 sentences (minimum 5 required)
+- reading passage[9] contains placeholder string
+- listening item[0] script has only 1 turns (minimum 6 required)
+- listening item[0] missing choices, answer, or explanation
+- listening item[1] script has only 1 turns (minimum 6 required)
+- listening item[1] missing choices, answer, or explanation
+- listening item[2] script has only 1 turns (minimum 6 required)
+- listening item[2] missing choices, answer, or explanation
+- listening item[3] script has only 1 turns (minimum 6 required)
+- listening item[3] missing choices, answer, or explanation
+- listening item[4] script has only 1 turns (minimum 6 required)
+- listening item[4] missing choices, answer, or explanation
+- listening item[5] script has only 1 turns (minimum 6 required)
+- listening item[5] missing choices, answer, or explanation
+- listening item[6] script has only 1 turns (minimum 6 required)
+- listening item[6] missing choices, answer, or explanation
+- listening item[7] script has only 1 turns (minimum 6 required)
+- listening item[7] missing choices, answer, or explanation
+- listening item[8] script has only 1 turns (minimum 6 required)
+- listening item[8] missing choices, answer, or explanation
+- listening item[9] script has only 1 turns (minimum 6 required)
+- listening item[9] missing choices, answer, or explanation
+- vocab test questions count < 10
+- homework key is missing
+
+### h_eng6 (W1 L1)
+- reading question count or passage count < 10
+- listening question/item count < 10
+- listening item[0] missing choices, answer, or explanation
+- vocab words count < 15
+- vocab test questions count < 10
+- reading homework must explicitly be >= 10 items
+- listening homework must explicitly be >= 10 items
+- vocab homework must explicitly be >= 10 items
+
+### h_eng6 (W1 L2)
+- reading question count or passage count < 10
+- listening question/item count < 10
+- listening item[0] missing choices, answer, or explanation
+- vocab words count < 15
+- vocab test questions count < 10
+- reading homework must explicitly be >= 10 items
+- listening homework must explicitly be >= 10 items
+- vocab homework must explicitly be >= 10 items
+
+### h_eng6 (W2 L1)
+- reading passage[0] has only 3 sentences (minimum 5 required)
+- reading passage[0] contains placeholder string
+- reading passage[1] has only 3 sentences (minimum 5 required)
+- reading passage[1] contains placeholder string
+- reading passage[2] has only 3 sentences (minimum 5 required)
+- reading passage[2] contains placeholder string
+- reading passage[3] has only 3 sentences (minimum 5 required)
+- reading passage[3] contains placeholder string
+- reading passage[4] has only 3 sentences (minimum 5 required)
+- reading passage[4] contains placeholder string
+- reading passage[5] has only 3 sentences (minimum 5 required)
+- reading passage[5] contains placeholder string
+- reading passage[6] has only 3 sentences (minimum 5 required)
+- reading passage[6] contains placeholder string
+- reading passage[7] has only 3 sentences (minimum 5 required)
+- reading passage[7] contains placeholder string
+- reading passage[8] has only 3 sentences (minimum 5 required)
+- reading passage[8] contains placeholder string
+- reading passage[9] has only 3 sentences (minimum 5 required)
+- reading passage[9] contains placeholder string
+- listening item[0] script has only 1 turns (minimum 6 required)
+- listening item[0] missing choices, answer, or explanation
+- listening item[1] script has only 1 turns (minimum 6 required)
+- listening item[1] missing choices, answer, or explanation
+- listening item[2] script has only 1 turns (minimum 6 required)
+- listening item[2] missing choices, answer, or explanation
+- listening item[3] script has only 1 turns (minimum 6 required)
+- listening item[3] missing choices, answer, or explanation
+- listening item[4] script has only 1 turns (minimum 6 required)
+- listening item[4] missing choices, answer, or explanation
+- listening item[5] script has only 1 turns (minimum 6 required)
+- listening item[5] missing choices, answer, or explanation
+- listening item[6] script has only 1 turns (minimum 6 required)
+- listening item[6] missing choices, answer, or explanation
+- listening item[7] script has only 1 turns (minimum 6 required)
+- listening item[7] missing choices, answer, or explanation
+- listening item[8] script has only 1 turns (minimum 6 required)
+- listening item[8] missing choices, answer, or explanation
+- listening item[9] script has only 1 turns (minimum 6 required)
+- listening item[9] missing choices, answer, or explanation
+- vocab test questions count < 10
+- homework key is missing
+
+### h_eng6 (W2 L2)
+- reading passage[0] has only 3 sentences (minimum 5 required)
+- reading passage[0] contains placeholder string
+- reading passage[1] has only 3 sentences (minimum 5 required)
+- reading passage[1] contains placeholder string
+- reading passage[2] has only 3 sentences (minimum 5 required)
+- reading passage[2] contains placeholder string
+- reading passage[3] has only 3 sentences (minimum 5 required)
+- reading passage[3] contains placeholder string
+- reading passage[4] has only 3 sentences (minimum 5 required)
+- reading passage[4] contains placeholder string
+- reading passage[5] has only 3 sentences (minimum 5 required)
+- reading passage[5] contains placeholder string
+- reading passage[6] has only 3 sentences (minimum 5 required)
+- reading passage[6] contains placeholder string
+- reading passage[7] has only 3 sentences (minimum 5 required)
+- reading passage[7] contains placeholder string
+- reading passage[8] has only 3 sentences (minimum 5 required)
+- reading passage[8] contains placeholder string
+- reading passage[9] has only 3 sentences (minimum 5 required)
+- reading passage[9] contains placeholder string
+- listening item[0] script has only 1 turns (minimum 6 required)
+- listening item[0] missing choices, answer, or explanation
+- listening item[1] script has only 1 turns (minimum 6 required)
+- listening item[1] missing choices, answer, or explanation
+- listening item[2] script has only 1 turns (minimum 6 required)
+- listening item[2] missing choices, answer, or explanation
+- listening item[3] script has only 1 turns (minimum 6 required)
+- listening item[3] missing choices, answer, or explanation
+- listening item[4] script has only 1 turns (minimum 6 required)
+- listening item[4] missing choices, answer, or explanation
+- listening item[5] script has only 1 turns (minimum 6 required)
+- listening item[5] missing choices, answer, or explanation
+- listening item[6] script has only 1 turns (minimum 6 required)
+- listening item[6] missing choices, answer, or explanation
+- listening item[7] script has only 1 turns (minimum 6 required)
+- listening item[7] missing choices, answer, or explanation
+- listening item[8] script has only 1 turns (minimum 6 required)
+- listening item[8] missing choices, answer, or explanation
+- listening item[9] script has only 1 turns (minimum 6 required)
+- listening item[9] missing choices, answer, or explanation
+- vocab test questions count < 10
+- homework key is missing
+
+### h_eng7 (W1 L1)
+- reading question count or passage count < 10
+- listening question/item count < 10
+- listening item[0] missing choices, answer, or explanation
+- vocab words count < 15
+- vocab test questions count < 10
+- reading homework must explicitly be >= 10 items
+- listening homework must explicitly be >= 10 items
+- vocab homework must explicitly be >= 10 items
+
+### h_eng7 (W1 L2)
+- reading question count or passage count < 10
+- listening question/item count < 10
+- listening item[0] missing choices, answer, or explanation
+- vocab words count < 15
+- vocab test questions count < 10
+- reading homework must explicitly be >= 10 items
+- listening homework must explicitly be >= 10 items
+- vocab homework must explicitly be >= 10 items
+
+### h_eng7 (W2 L1)
+- reading question count or passage count < 10
+- listening item[0] script has only 1 turns (minimum 6 required)
+- listening item[0] missing choices, answer, or explanation
+- listening item[1] script has only 1 turns (minimum 6 required)
+- listening item[1] missing choices, answer, or explanation
+- listening item[2] script has only 1 turns (minimum 6 required)
+- listening item[2] missing choices, answer, or explanation
+- listening item[3] script has only 1 turns (minimum 6 required)
+- listening item[3] missing choices, answer, or explanation
+- listening item[4] script has only 1 turns (minimum 6 required)
+- listening item[4] missing choices, answer, or explanation
+- listening item[5] script has only 1 turns (minimum 6 required)
+- listening item[5] missing choices, answer, or explanation
+- listening item[6] script has only 1 turns (minimum 6 required)
+- listening item[6] missing choices, answer, or explanation
+- listening item[7] script has only 1 turns (minimum 6 required)
+- listening item[7] missing choices, answer, or explanation
+- listening item[8] script has only 1 turns (minimum 6 required)
+- listening item[8] missing choices, answer, or explanation
+- listening item[9] script has only 1 turns (minimum 6 required)
+- listening item[9] missing choices, answer, or explanation
+- listening item[10] script has only 1 turns (minimum 6 required)
+- listening item[10] missing choices, answer, or explanation
+- listening item[11] script has only 1 turns (minimum 6 required)
+- listening item[11] missing choices, answer, or explanation
+- listening item[12] script has only 1 turns (minimum 6 required)
+- listening item[12] missing choices, answer, or explanation
+- listening item[13] script has only 1 turns (minimum 6 required)
+- listening item[13] missing choices, answer, or explanation
+- listening item[14] script has only 1 turns (minimum 6 required)
+- listening item[14] missing choices, answer, or explanation
+- listening item[15] script has only 1 turns (minimum 6 required)
+- listening item[15] missing choices, answer, or explanation
+- listening item[16] script has only 1 turns (minimum 6 required)
+- listening item[16] missing choices, answer, or explanation
+- listening item[17] script has only 1 turns (minimum 6 required)
+- listening item[17] missing choices, answer, or explanation
+- listening item[18] script has only 1 turns (minimum 6 required)
+- listening item[18] missing choices, answer, or explanation
+- listening item[19] script has only 1 turns (minimum 6 required)
+- listening item[19] missing choices, answer, or explanation
+- vocab test questions count < 10
+- homework key is missing
+
+### h_eng7 (W2 L2)
+- reading question count or passage count < 10
+- listening item[0] script has only 1 turns (minimum 6 required)
+- listening item[0] missing choices, answer, or explanation
+- listening item[1] script has only 1 turns (minimum 6 required)
+- listening item[1] missing choices, answer, or explanation
+- listening item[2] script has only 1 turns (minimum 6 required)
+- listening item[2] missing choices, answer, or explanation
+- listening item[3] script has only 1 turns (minimum 6 required)
+- listening item[3] missing choices, answer, or explanation
+- listening item[4] script has only 1 turns (minimum 6 required)
+- listening item[4] missing choices, answer, or explanation
+- listening item[5] script has only 1 turns (minimum 6 required)
+- listening item[5] missing choices, answer, or explanation
+- listening item[6] script has only 1 turns (minimum 6 required)
+- listening item[6] missing choices, answer, or explanation
+- listening item[7] script has only 1 turns (minimum 6 required)
+- listening item[7] missing choices, answer, or explanation
+- listening item[8] script has only 1 turns (minimum 6 required)
+- listening item[8] missing choices, answer, or explanation
+- listening item[9] script has only 1 turns (minimum 6 required)
+- listening item[9] missing choices, answer, or explanation
+- listening item[10] script has only 1 turns (minimum 6 required)
+- listening item[10] missing choices, answer, or explanation
+- listening item[11] script has only 1 turns (minimum 6 required)
+- listening item[11] missing choices, answer, or explanation
+- listening item[12] script has only 1 turns (minimum 6 required)
+- listening item[12] missing choices, answer, or explanation
+- listening item[13] script has only 1 turns (minimum 6 required)
+- listening item[13] missing choices, answer, or explanation
+- listening item[14] script has only 1 turns (minimum 6 required)
+- listening item[14] missing choices, answer, or explanation
+- listening item[15] script has only 1 turns (minimum 6 required)
+- listening item[15] missing choices, answer, or explanation
+- listening item[16] script has only 1 turns (minimum 6 required)
+- listening item[16] missing choices, answer, or explanation
+- listening item[17] script has only 1 turns (minimum 6 required)
+- listening item[17] missing choices, answer, or explanation
+- listening item[18] script has only 1 turns (minimum 6 required)
+- listening item[18] missing choices, answer, or explanation
+- listening item[19] script has only 1 turns (minimum 6 required)
+- listening item[19] missing choices, answer, or explanation
+- vocab test questions count < 10
+- homework key is missing
+
+### h_eng8 (W1 L1)
+- reading question count or passage count < 10
+- listening question/item count < 10
+- listening item[0] missing choices, answer, or explanation
+- vocab words count < 15
+- vocab test questions count < 10
+- reading homework must explicitly be >= 10 items
+- listening homework must explicitly be >= 10 items
+- vocab homework must explicitly be >= 10 items
+
+### h_eng8 (W1 L2)
+- reading question count or passage count < 10
+- reading passage[0] has only 7 sentences (minimum 8 required)
+- listening question/item count < 10
+- listening item[0] missing choices, answer, or explanation
+- vocab words count < 15
+- vocab test questions count < 10
+- reading homework must explicitly be >= 10 items
+- listening homework must explicitly be >= 10 items
+- vocab homework must explicitly be >= 10 items
+
+### h_eng8 (W2 L1)
+- reading question count or passage count < 10
+- listening item[0] script has only 1 turns (minimum 6 required)
+- listening item[0] missing choices, answer, or explanation
+- listening item[1] script has only 1 turns (minimum 6 required)
+- listening item[1] missing choices, answer, or explanation
+- listening item[2] script has only 1 turns (minimum 6 required)
+- listening item[2] missing choices, answer, or explanation
+- listening item[3] script has only 1 turns (minimum 6 required)
+- listening item[3] missing choices, answer, or explanation
+- listening item[4] script has only 1 turns (minimum 6 required)
+- listening item[4] missing choices, answer, or explanation
+- listening item[5] script has only 1 turns (minimum 6 required)
+- listening item[5] missing choices, answer, or explanation
+- listening item[6] script has only 1 turns (minimum 6 required)
+- listening item[6] missing choices, answer, or explanation
+- listening item[7] script has only 1 turns (minimum 6 required)
+- listening item[7] missing choices, answer, or explanation
+- listening item[8] script has only 1 turns (minimum 6 required)
+- listening item[8] missing choices, answer, or explanation
+- listening item[9] script has only 1 turns (minimum 6 required)
+- listening item[9] missing choices, answer, or explanation
+- listening item[10] script has only 1 turns (minimum 6 required)
+- listening item[10] missing choices, answer, or explanation
+- listening item[11] script has only 1 turns (minimum 6 required)
+- listening item[11] missing choices, answer, or explanation
+- listening item[12] script has only 1 turns (minimum 6 required)
+- listening item[12] missing choices, answer, or explanation
+- listening item[13] script has only 1 turns (minimum 6 required)
+- listening item[13] missing choices, answer, or explanation
+- listening item[14] script has only 1 turns (minimum 6 required)
+- listening item[14] missing choices, answer, or explanation
+- listening item[15] script has only 1 turns (minimum 6 required)
+- listening item[15] missing choices, answer, or explanation
+- listening item[16] script has only 1 turns (minimum 6 required)
+- listening item[16] missing choices, answer, or explanation
+- listening item[17] script has only 1 turns (minimum 6 required)
+- listening item[17] missing choices, answer, or explanation
+- listening item[18] script has only 1 turns (minimum 6 required)
+- listening item[18] missing choices, answer, or explanation
+- listening item[19] script has only 1 turns (minimum 6 required)
+- listening item[19] missing choices, answer, or explanation
+- vocab test questions count < 10
+- homework key is missing
+
+### h_eng8 (W2 L2)
+- reading question count or passage count < 10
+- listening item[0] script has only 1 turns (minimum 6 required)
+- listening item[0] missing choices, answer, or explanation
+- listening item[1] script has only 1 turns (minimum 6 required)
+- listening item[1] missing choices, answer, or explanation
+- listening item[2] script has only 1 turns (minimum 6 required)
+- listening item[2] missing choices, answer, or explanation
+- listening item[3] script has only 1 turns (minimum 6 required)
+- listening item[3] missing choices, answer, or explanation
+- listening item[4] script has only 1 turns (minimum 6 required)
+- listening item[4] missing choices, answer, or explanation
+- listening item[5] script has only 1 turns (minimum 6 required)
+- listening item[5] missing choices, answer, or explanation
+- listening item[6] script has only 1 turns (minimum 6 required)
+- listening item[6] missing choices, answer, or explanation
+- listening item[7] script has only 1 turns (minimum 6 required)
+- listening item[7] missing choices, answer, or explanation
+- listening item[8] script has only 1 turns (minimum 6 required)
+- listening item[8] missing choices, answer, or explanation
+- listening item[9] script has only 1 turns (minimum 6 required)
+- listening item[9] missing choices, answer, or explanation
+- listening item[10] script has only 1 turns (minimum 6 required)
+- listening item[10] missing choices, answer, or explanation
+- listening item[11] script has only 1 turns (minimum 6 required)
+- listening item[11] missing choices, answer, or explanation
+- listening item[12] script has only 1 turns (minimum 6 required)
+- listening item[12] missing choices, answer, or explanation
+- listening item[13] script has only 1 turns (minimum 6 required)
+- listening item[13] missing choices, answer, or explanation
+- listening item[14] script has only 1 turns (minimum 6 required)
+- listening item[14] missing choices, answer, or explanation
+- listening item[15] script has only 1 turns (minimum 6 required)
+- listening item[15] missing choices, answer, or explanation
+- listening item[16] script has only 1 turns (minimum 6 required)
+- listening item[16] missing choices, answer, or explanation
+- listening item[17] script has only 1 turns (minimum 6 required)
+- listening item[17] missing choices, answer, or explanation
+- listening item[18] script has only 1 turns (minimum 6 required)
+- listening item[18] missing choices, answer, or explanation
+- listening item[19] script has only 1 turns (minimum 6 required)
+- listening item[19] missing choices, answer, or explanation
+- vocab test questions count < 10
+- homework key is missing
+

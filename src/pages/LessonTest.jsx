@@ -3,12 +3,12 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { CheckCircle, XCircle, ChevronRight, BarChart2, Clock } from 'lucide-react';
-import { getLevelConfig, buildTestQuestions } from '../data/lessonTestData';
-import { getExamTestConfig } from '../services/examModeEngine';
-import { saveResult } from '../services/lessonResultStore';
-import { useAppContext } from '../context/AppContext';
-import { HomeworkEngine } from '../engine/homeworkEngine';
-import './LessonTest.css';
+import { getLevelConfig, buildTestQuestions } from '@/data/lessonTestData';
+import { getExamTestConfig } from '@/services/examModeEngine';
+import { saveResult } from '@/services/lessonResultStore';
+import { useAppContext } from '@/context/AppContext';
+import { HomeworkEngine } from '@/engine/homeworkEngine';
+import '@/pages/LessonTest.css';
 
 export default function LessonTest() {
   const navigate = useNavigate();
@@ -136,8 +136,17 @@ export default function LessonTest() {
         
         {phase === 'test' && questions[currentIdx] && (
           <>
-            <div className="test-header">
+            <div className="test-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
               <div className="test-badge">📝 확인 테스트 · {subject} · {unit}</div>
+              <button 
+                onClick={() => {
+                   alert("테스트 중에는 Ai Vision Solution을 사용할 수 없습니다. (실전 훈련 모드)");
+                }}
+                className="hover-scale"
+                style={{ background: 'linear-gradient(to right, #8b5cf6, #3b82f6)', border: 'none', padding: '0.4rem 1rem', borderRadius: '10px', color: 'white', display: 'flex', alignItems: 'center', gap: '4px', cursor: 'pointer', fontWeight: '900', fontSize: '0.85rem', letterSpacing: '0.5px', whiteSpace: 'nowrap', boxShadow: '0 4px 10px rgba(139, 92, 246, 0.3)' }}
+              >
+                ✨ AI Vision
+              </button>
               <div className="test-progress">
                 {currentIdx + 1} / {questions.length}
               </div>
@@ -268,7 +277,7 @@ export default function LessonTest() {
               <button className="btn-secondary" onClick={() => navigate('/dashboard')}>
                 <BarChart2 size={16} /> 대시보드로 이동
               </button>
-              <button className="btn-primary" onClick={() => navigate('/class')}>
+              <button className="btn-primary" onClick={() => navigate('/teacher')}>
                 이어서 수업하기 <ChevronRight size={16} />
               </button>
             </div>

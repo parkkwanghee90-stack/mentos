@@ -1,6 +1,16 @@
 import React, { useState, useEffect } from 'react';
-import { BlockMath } from 'react-katex';
-import { speakText, getVoiceForTeacher } from '../services/ttsService';
+import katex from 'katex';
+import 'katex/dist/katex.min.css';
+import { speakText, getVoiceForTeacher } from '@/services/ttsService';
+
+function SafeBlockMath({ math }) {
+  let html = '';
+  try { html = katex.renderToString(math, { throwOnError: false, displayMode: true, strict: false, trust: true }); }
+  catch { html = `<span style="color:#ef4444">${math}</span>`; }
+  return <div dangerouslySetInnerHTML={{ __html: html }} />;
+}
+import MathFormulaView from './MathFormulaView';
+import MathGraphBoard from './MathGraphBoard';
 
 export default function WhiteFocusMode({ subject, onClose, teacher }) {
   const [step, setStep] = useState(0);
@@ -98,7 +108,7 @@ export default function WhiteFocusMode({ subject, onClose, teacher }) {
         )}
 
         {isMath && (
-          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: '2rem', fontSize: '3rem', color: '#1e293b' }}>
+          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: '3rem', width: '100%', maxWidth: '800px', alignSelf: 'center' }}>
             {data.steps.map((s, idx) => (
               <div 
                 key={idx} 
@@ -107,10 +117,34 @@ export default function WhiteFocusMode({ subject, onClose, teacher }) {
                   transform: step > idx ? 'translateY(0)' : 'translateY(20px)',
                   transition: 'opacity 1s ease, transform 1s ease',
                   width: '100%',
-                  textAlign: 'left'
+                  textAlign: 'left',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: '1.5rem',
+                  padding: '2rem',
+                  backgroundColor: '#ffffff',
+                  borderRadius: '24px',
+                  boxShadow: '0 10px 30px rgba(0,0,0,0.08)',
+                  border: '1px solid #f1f5f9'
                 }}
               >
-                <BlockMath math={s.formula} />
+                <div style={{ fontSize: '1.5rem', fontWeight: 'bold', color: '#1e293b' }}>
+                  {s.explanation}
+                </div>
+                
+                {s.formulaLatex && (
+                  <MathFormulaView latex={s.formulaLatex} />
+                )}
+
+                {s.graph && (
+                  <MathGraphBoard graphData={s.graph} />
+                )}
+                
+                <div style={{ display: 'flex', gap: '1rem', marginTop: '1rem' }}>
+                  <button onClick={() => onExplain(s.explanation)} style={{ padding: '0.6rem 1.2rem', fontSize: '1rem', backgroundColor: '#eef2ff', border: '1px solid #c7d2fe', borderRadius: '8px', cursor: 'pointer', color: '#4f46e5', fontWeight: 'bold' }}>
+                    💡 AI 음성 듣기
+                  </button>
+                </div>
               </div>
             ))}
           </div>
@@ -130,7 +164,7 @@ export default function WhiteFocusMode({ subject, onClose, teacher }) {
                opacity: step > 1 ? 1 : 0, transform: step > 1 ? 'translateY(0)' : 'translateY(20px)', transition: 'all 0.8s ease',
                fontSize: '4rem', color: '#1e293b'
             }}>
-               <BlockMath math={data.formula} />
+               <SafeBlockMath math={data.formula} />
             </div>
             <div style={{ 
                opacity: step > 2 ? 1 : 0, transform: step > 2 ? 'translateY(0)' : 'translateY(20px)', transition: 'all 0.8s ease',
@@ -172,11 +206,33 @@ function getSubjectData(subject) {
   } else if (isMath) {
     return {
       steps: [
-        { formula: "(a+b)^2" },
-        { formula: "= (a+b)(a+b)" },
-        { formula: "= a(a+b) + b(a+b)" },
-        { formula: "= a^2 + ab + ba + b^2" },
-        { formula: "= a^2 + 2ab + b^2" }
+        { 
+          explanation: "이 함수는 위로 열린 포물선입니다. 꼭짓점은 (0,0)에 위치하며 좌우가 대칭인 이차함수의 가장 기본적인 형태입니다.",
+          formulaLatex: "y=x^2",
+          graph: {
+            expressions: ["y=x^2"],
+            viewport: { xmin: -5, xmax: 5, ymin: -2, ymax: 10 }
+          }
+        },
+        { 
+          explanation: "이 도형은 중심이 (0,0)이고 반지름이 2인 아름다운 원입니다. 원의 방정식의 본질을 보여줍니다.",
+          formulaLatex: "x^2+y^2=4",
+          graph: {
+            expressions: ["x^2+y^2=4"],
+            highlights: [
+              { type: "point", x: 0, y: 0, label: "중심 (0,0)" }
+            ],
+            viewport: { xmin: -4, xmax: 4, ymin: -4, ymax: 4 }
+          }
+        },
+        { 
+          explanation: "지수함수입니다. x가 증가함에 따라 값이 폭발적으로 기하급수적으로 커지는 특징을 가집니다.",
+          formulaLatex: "y=2^x",
+          graph: {
+            expressions: ["y=2^x"],
+            viewport: { xmin: -4, xmax: 5, ymin: -2, ymax: 16 }
+          }
+        }
       ]
     };
   } else if (isSci) {

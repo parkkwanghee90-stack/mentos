@@ -1,6 +1,37 @@
+import { saveHomeworkSubmission } from '@/engine/studentProfileEngine';
 // src/engine/homeworkEngine.js
 
 // src/engine/homeworkEngine.js
+
+export const randomizeMathProblemText = (text) => {
+  if (!text) return text;
+  // Replace integers with slight variations (except 0, 1, 2)
+  return text.replace(/\b(\d+)\b/g, (match) => {
+    const num = parseInt(match, 10);
+    if (num <= 2) return match; // Keep small structural numbers
+    
+    // Add or subtract 1 to 3
+    const delta = Math.floor(Math.random() * 3) + 1;
+    const sign = Math.random() > 0.5 ? 1 : -1;
+    const newNum = num + (sign * delta);
+    return newNum <= 2 ? num + 1 : newNum; // Ensure it stays positive and > 2
+  });
+};
+
+export const generateMathHomework = (lessonData, startIndex = 20, endIndex = 35) => {
+  if (!lessonData || !lessonData.core || !lessonData.core.problems) return [];
+  
+  const homeworkProbs = lessonData.core.problems.slice(startIndex, endIndex);
+  
+  return homeworkProbs.map(prob => {
+    return {
+      ...prob,
+      isHomework: true,
+      originalText: prob.questionText || '',
+      questionText: randomizeMathProblemText(prob.questionText || '')
+    };
+  });
+};
 
 export const HomeworkEngine = {
   run: async ({ teacherId, subject, grade, rank, homeworkType, image }) => {
@@ -61,6 +92,9 @@ imageUploaded=true`);
     const pastHomeworks = JSON.parse(localStorage.getItem('mentos_homework_results') || '[]');
     pastHomeworks.push(resultData);
     localStorage.setItem('mentos_homework_results', JSON.stringify(pastHomeworks));
+    
+    // 학생 통합 진행도에 추가 저장
+    saveHomeworkSubmission(resultData);
 
     // 5. 학부모 푸시 발송
     const joinedWrongs = wrongParts.join('와(과) ');
@@ -81,9 +115,38 @@ parentPushSent=true`);
   }
 };
 
-// 미제출 스케줄러 (모의 함수)
-export const checkUnsubmittedHomeworks = () => {
-  console.log('[PUSH → 학생] 숙제가 아직 제출되지 않았습니다.');
+// 미제출 자동화 스케줄러 (누적 경고 및 퇴소 처리)
+export const processUnsubmittedHomework = (studentId, studentName) => {
+  let strikes = parseInt(localStorage.getItem(`strikes_${studentId}`) || '0');
+  strikes += 1;
+  localStorage.setItem(`strikes_${studentId}`, strikes.toString());
+
+  let pushMsg = '';
+  let isExpelled = false;
+
+  if (strikes >= 4) {
+    pushMsg = `[퇴소 통보] ${studentName} 학생은 과제 미제출 누적 4회로 규정에 의해 자동 퇴소 처리되었습니다.`;
+    isExpelled = true;
+  } else {
+    pushMsg = `[미제출 경고] ${studentName} 학생 금일 과제 미제출 (누적 ${strikes}회). 누적 4회 시 자동 퇴소 처리됩니다.`;
+  }
+
+  // 실시간 푸시 기록용 로컬 스토리지 저장 (AdminDashboard에서 사용)
+  const pushLogs = JSON.parse(localStorage.getItem('admin_push_logs') || '[]');
+  pushLogs.unshift({
+    time: new Date().toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' }),
+    target: `${studentName} 학부모`,
+    content: pushMsg
+  });
+  localStorage.setItem('admin_push_logs', JSON.stringify(pushLogs));
+
+  console.log(`[AUTOMATED PUSH → ${studentName} 학부모]`, pushMsg);
+  
+  if ('Notification' in window && Notification.permission === 'granted') {
+    new Notification('[멘토스 OS 경고]', { body: pushMsg, icon: '/favicon.ico' });
+  }
+
+  return { strikes, pushMsg, isExpelled };
 };
 
 // 뒤로 호환성을 위해 기존 processHomeworkSubmission도 감싸줍니다

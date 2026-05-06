@@ -1,6 +1,6 @@
 // src/engine/studentState.js
 // 학생 상태 업데이트 순수 함수들 (불변 업데이트)
-import { INITIAL_STUDENT_STATE, resolveNextQuestionType, inferAnswerSignal } from './ssot';
+import { INITIAL_STUDENT_STATE, resolveNextQuestionType, inferAnswerSignal } from '@/engine/ssot';
 
 // 학생 상태 초기화
 export const initStudentState = ({ unit, level, studyMode }) => ({

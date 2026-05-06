@@ -9,7 +9,7 @@ const EXAM_PERIODS = [
   { name: 'final_fall',      label: '2학기 기말고사', start: [11, 22], end: [12, 10] },
 ];
 
-import { getStudyMode } from '../data/curriculumSSOT';
+import { getStudyMode } from '@/data/curriculumSSOT';
 
 export const detectStudyMode = (date = new Date()) => {
   const month = typeof date === 'number' ? date : date.getMonth() + 1;
@@ -25,7 +25,7 @@ export const detectStudyMode = (date = new Date()) => {
     };
   }
 
-  return { mode: 'BASE', examType: null, label: '평상시 학습', periodName: null };
+  return { mode: '', examType: null, label: '평상시 학습', periodName: null };
 };
 
 export const detectMathMode = (date = new Date(), grade = '') => {

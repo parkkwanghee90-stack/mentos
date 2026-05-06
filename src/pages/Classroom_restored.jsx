@@ -5,25 +5,25 @@ import ReactMarkdown from 'react-markdown';
 import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
 import 'katex/dist/katex.min.css';
-import { useAppContext } from '../context/AppContext';
-import { tutorChat } from '../services/openaiChatApi';
-import { buildSystemPrompt } from '../engine/promptEngine';
-import { getExamScope } from '../services/examModeEngine';
-import { canAdvancePhase } from '../engine/studentState';
-import { useSession } from '../hooks/useSession';
-import { formatTime, getGradeBand } from '../engine/sessionEngine';
-import { getTeacherById } from '../data/teacherProfiles';
-import { speakText, stopSpeaking, setMuted, getMuted, getVoiceForTeacher } from '../services/ttsService';
-import { useMic, MIC_STATE } from '../hooks/useMic';
+import { useAppContext } from '@/context/AppContext';
+import { tutorChat } from '@/services/openaiChatApi';
+import { buildSystemPrompt } from '@/engine/promptEngine';
+import { getExamScope } from '@/services/examModeEngine';
+import { canAdvancePhase } from '@/engine/studentState';
+import { useSession } from '@/hooks/useSession';
+import { formatTime, getGradeBand } from '@/engine/sessionEngine';
+import { getTeacherById } from '@/data/teacherProfiles';
+import { speakText, stopSpeaking, setMuted, getMuted, getVoiceForTeacher } from '@/services/ttsService';
+import { useMic, MIC_STATE } from '@/hooks/useMic';
 import {
   LESSON_PHASES,
   getPhaseById,
   getNextPhase,
   getPhaseProgress
-} from '../services/lessonPhaseEngine';
-import './Classroom.css';
+} from '@/services/lessonPhaseEngine';
+import '@/pages/Classroom.css';
 import { BlockMath, InlineMath } from 'react-katex';
-import WhiteFocusMode from '../components/WhiteFocusMode';
+import WhiteFocusMode from '@/components/WhiteFocusMode';
 
 export const normalizeMathText = (text) => {
   if (!text) return "";
@@ -121,7 +121,7 @@ const MathTextRenderer = ({ text, onRead, onExplain }) => {
   );
 };
 
-import { CONCEPT_05_SCRIPT } from '../data/concept05Script';
+import { CONCEPT_05_SCRIPT } from '@/data/concept05Script';
 
 
 export default function Classroom() {
@@ -746,7 +746,7 @@ const isEnglishOrScience = englishOrScienceSubjects.has(normalizedSubject);
     if (isMathSlideMode) {
       setLoading(true);
       try {
-         const currentImageUrl = `/assets/${String(currentSlideIndex).padStart(3, '0')}.png`;
+         const currentImageUrl = `/assets/${String(currentSlideIndex).padStart(3, '0')}.webp`;
 
          payloadMessages = [
            {
@@ -1001,7 +1001,7 @@ teacherSubject=${currentTeacher?.subject || currentSubject}`);
             
             <div style={{ position: 'relative', height: '100%', display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
               <img 
-                src={`/math_images/polynomial/${currentSlideIndex.toString().padStart(2, '0')}.png`} 
+                src={`/math_images/polynomial/${currentSlideIndex.toString().padStart(2, '0')}.webp`} 
                 alt={`Slide ${currentSlideIndex}`} 
                 style={{ maxWidth: '100%', maxHeight: '100%', objectFit: 'contain', display: 'block', borderRadius: '12px' }} 
                 onError={(e) => { e.target.style.display = 'none'; e.target.parentNode.innerHTML += '<div style="color:red">이미지 로드 실패 (경로 오류)</div>'; }}

@@ -5,13 +5,13 @@ import {
   resumeOrCreate, updateSession, saveCheckpoint, endSession,
   getElapsed, getRemaining, formatTime, isNearEnd, isExpired,
   getRecommendedPhase, SESSION_STATUS, END_REASON, TIME_PHASE_MAP
-} from '../engine/sessionEngine';
+} from '@/engine/sessionEngine';
 
 const TICK_MS            = 1000;
 const CHECKPOINT_SAVE_MS = 30 * 1000; // 30초
 
 export const useSession = ({
-  subject, unit, grade, level, teacher, studyMode, forceNew,
+  subject, unit, grade, level, teacher, studyMode, isDirectLoad,
   studentState, messages,
   onPhaseRecommend, // (phase) — 권장 단계 변경 시 호출 (실제 전환은 앱이 결정)
   onNearEnd,
@@ -35,7 +35,7 @@ export const useSession = ({
   // ── 초기화 ────────────────────────────────────────
   useEffect(() => {
     const { session: s, resumed } = resumeOrCreate({
-      subject, unit, grade, level, teacher, studyMode, forceNew,
+      subject, unit, grade, level, teacher, studyMode, isDirectLoad,
     });
     setSession(s);
     setRemaining(getRemaining(s));

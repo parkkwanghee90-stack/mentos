@@ -2,6 +2,10 @@
   font-family: 'Pretendard', 'Malgun Gothic', sans-serif;
   background-color: #f8f9fa;
   min-height: 100vh;
+  height: max-content;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
   color: #333;
 }
 
@@ -126,7 +130,7 @@
 /* Grid & Cards */
 .mega-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  grid-template-columns: repeat(3, 1fr);
   gap: 1.5rem;
 }
 
@@ -147,7 +151,7 @@
 
 .mega-card-image-wrapper {
   position: relative;
-  height: 200px;
+  height: 320px;
   background-color: #f3f4f6;
   cursor: pointer;
   overflow: hidden;
@@ -303,11 +307,7 @@
   flex-direction: column;
 }
 
-@media (min-width: 768px) {
-  .mega-modal-body {
-    flex-direction: row;
-  }
-}
+/* Desktop row removed to force mobile layout globally */
 
 .mega-modal-left {
   background-color: #f3f4f6;
@@ -396,3 +396,113 @@
   font-size: 1.1rem;
   box-shadow: 0 4px 6px -1px rgba(37, 99, 235, 0.2);
 }
+
+/* 📱 Mobile MVP Adjustments for Teacher Select Screen */
+@media (max-width: 768px) {
+  .megastudy-container {
+    padding-bottom: 2rem;
+  }
+  
+  /* Hide the desktop top nav */
+  .mega-nav {
+    display: none;
+  }
+
+  .mega-school-toggle {
+    flex-direction: column !important;
+    gap: 8px !important;
+    padding: 1rem !important;
+  }
+  
+  .mega-school-toggle button {
+    width: 100%;
+    padding: 10px !important;
+    font-size: 1rem;
+  }
+
+  .mega-hero {
+    padding: 2rem 1rem;
+  }
+
+  .mega-hero h1 {
+    font-size: 1.8rem;
+  }
+
+  .mega-hero p {
+    font-size: 0.95rem;
+  }
+
+  .mega-main {
+    padding: 1rem;
+  }
+
+  .mega-tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 0.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .mega-tab-btn {
+    white-space: nowrap;
+    padding: 0.8rem 1rem;
+    font-size: 1rem;
+  }
+
+  /* 2 columns for teacher cards looks better on mobile, or 1 column. 
+     Since it's a mobile MVP, 1 column shows the image clearly. */
+  .mega-grid {
+    grid-template-columns: 1fr !important;
+    gap: 1rem !important;
+  }
+
+  .mega-card-image-wrapper {
+    height: 250px;
+  }
+  
+  .mega-modal-overlay {
+    padding: 0;
+    align-items: flex-end;
+  }
+  
+  .mega-modal-content {
+    border-radius: 16px 16px 0 0;
+    max-height: 85vh; /* Slightly smaller to ensure buttons are visible */
+    overflow-y: auto;
+  }
+  
+  .mega-modal-left {
+    padding-top: 1rem;
+    height: 160px; /* Reduced image height to save space */
+  }
+  
+  .mega-modal-image {
+    max-width: 150px;
+  }
+  
+  .mega-modal-right {
+    padding: 1.2rem; /* Reduced padding */
+  }
+  
+  .mega-modal-name {
+    font-size: 1.3rem; /* Reduced font */
+  }
+
+  .mega-modal-tagline {
+    font-size: 0.95rem;
+    margin-bottom: 1rem;
+  }
+
+  .mega-modal-intro {
+    font-size: 0.85rem;
+    padding: 0.8rem;
+    margin-bottom: 1rem;
+  }
+
+  .mega-btn-primary.large, .mega-btn-secondary.large {
+    font-size: 0.95rem;
+    padding: 0.8rem;
+  }
+}
+

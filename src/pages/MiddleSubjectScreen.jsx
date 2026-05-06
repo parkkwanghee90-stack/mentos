@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { MIDDLE_TEACHER_PROFILES } from '../data/mTeacherProfiles';
+import { MIDDLE_TEACHER_PROFILES } from '@/data/mTeacherProfiles';
 
 const MIDDLE_SUBJECT_TABS = [
   { id: 'math', label: '수학' },
@@ -8,7 +8,7 @@ const MIDDLE_SUBJECT_TABS = [
 ];
 
 // Vite glob to dynamically load images from public directory
-const mTeacherAssetPaths = import.meta.glob('/public/mteachers/**/*.{png,jpg}', { as: 'url', eager: true });
+const mTeacherAssetPaths = import.meta.glob('/public/mteachers/**/*.{png,jpg}', { query: '?url', import: 'default', eager: true });
 
 // Convert glob paths to actual public URLs to check existence
 const availableAssetUrls = Object.values(mTeacherAssetPaths).map(url => {
@@ -93,7 +93,7 @@ export default function MiddleSubjectScreen({ onSelectTeacher }) {
                   src={t.image} 
                   alt={t.name} 
                   className="mega-card-image" 
-                  onError={(e) => { e.target.src = '/icons/default-avatar.png'; e.target.style.background = '#e2e8f0'; }}
+                  onError={(e) => { e.target.src = '/icons/default-avatar.webp'; e.target.style.background = '#e2e8f0'; }}
                 />
                 <div className="mega-target-badge">{t.targetGrades?.[0]}</div>
               </div>

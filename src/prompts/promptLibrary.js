@@ -1,5 +1,5 @@
 // src/prompts/promptLibrary.js
-import { getQuestionBankInstruction } from '../data/diagnosticQuestionBank';
+import { getQuestionBankInstruction } from '@/data/diagnosticQuestionBank';
 // Prompt를 3개로 분리: diagnosisPrompt / lessonPrompt / examModePrompt
 // ─── 모든 고정 대사 금지, 규칙만 정의 ───
 

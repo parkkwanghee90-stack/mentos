@@ -13,67 +13,13 @@
  */
 
 export const TEACHER_PROFILES = {
-  // ── 수학 (8명) ──
-  math1: { 
-    id: 'math1', subject: 'math', name: '민태건', gender: 'male', image: '/teachers/math/math1.png', 
-    schoolLevel: 'middle', track: 'foundation', targetGrades: ['중1', '중2', '중3'], targetRanks: ['4등급 이하'],
-    mode: 'subject_specific',
-    routeId: 'math_mid_found', routeTitle: '중등 기초 개념 복구 루트', routeDescription: '수학의 뼈대를 다시 세우는 기초 공사. 수포자 탈출을 위한 필수 과정입니다.',
-    tagline: '개념부터 묻고 더블로 가', intro: '중학 수학의 기본기를 완벽히 다져줍니다.', features: ['눈높이 맞춤 설명', '쉬운 연산 반복 훈련', '기초 개념 완전 정복'] 
-  },
-  math2: { 
-    id: 'math2', subject: 'math', name: '서유진', gender: 'female', image: '/teachers/math/math2.png', 
-    schoolLevel: 'middle', track: 'advanced', targetGrades: ['중2', '중3'], targetRanks: ['1~2등급'],
-    mode: 'subject_specific',
-    routeId: 'math_mid_adv', routeTitle: '중등 심화 최상위 루트', routeDescription: '고교 수학을 여유롭게 대비하는 심화 사고력 훈련 과정입니다.',
-    tagline: '한계를 넘어서는 논리력', intro: '단순 계산을 넘어선 사고력 확장을 약속합니다.', features: ['고난도 심화 문제풀이', '서술형 완벽 대비', '고등 선행 브릿지'] 
-  },
-  math3: { 
-    id: 'math3', subject: 'math', name: '강도윤', gender: 'male', image: '/teachers/math/math3.png', 
-    schoolLevel: 'high', track: 'foundation', targetGrades: ['고1', '고2'], targetRanks: ['4~6등급'],
-    mode: 'subject_specific',
-    routeId: 'math_high_found', routeTitle: '고등 기초 기사회생 루트', routeDescription: '고등 수학의 벽을 허무는 가장 빠르고 직관적인 기초 확립 루트.',
-    tagline: '포기를 모르는 끈기 수학', intro: '내신과 모의고사 기초를 동시에 다집니다.', features: ['교과서 필수 유형 마스터', '기초 모의고사 집중 훈련', '자신감 회복 프로젝트'] 
-  },
-  math4: { 
-    id: 'math4', subject: 'math', name: '이수현', gender: 'female', image: '/teachers/math/math4.png', 
-    schoolLevel: 'high', track: 'advanced', targetGrades: ['고1', '고2'], targetRanks: ['2~3등급'],
-    mode: 'subject_specific',
-    routeId: 'math_high_gpa', routeTitle: '고등 내신 1등급 직행 루트', routeDescription: '학교 시험의 출제 원리를 꿰뚫고 점수를 극대화하는 내신 특화 과정.',
-    tagline: '내신 1등급을 지키는 힘', intro: '치열한 내신 경쟁에서 살아남는 실전 대비.', features: ['빈출 킬러 유형 분석', '시간 단축 훈련', '학교 기출 변형 대비'] 
-  },
-  math5: { 
-    id: 'math5', subject: 'math', name: '차민성', gender: 'male', image: '/teachers/math/math5.png', 
-    schoolLevel: 'high', track: 'advanced', targetGrades: ['고2', '고3'], targetRanks: ['1~2등급'],
-    mode: 'subject_specific',
-    routeId: 'math_high_adv', routeTitle: '고등 심화 변별력 극복 루트', routeDescription: '어떤 응용이나 킬러 문제가 나와도 흔들리지 않는 절대 실력 양성.',
-    tagline: '킬러를 넘어서는 묵직함', intro: '난이도의 한계를 부수는 심층 사고력 수학.', features: ['킬러 문항 집중 해부', '고난도 조건 분석', '다각도 문제 해결력'] 
-  },
-  math6: { 
-    id: 'math6', subject: 'math', name: '권지안', gender: 'female', image: '/teachers/math/math6.png', 
-    schoolLevel: 'high', track: 'exam', targetGrades: ['고3', 'N수'], targetRanks: ['4~5등급'],
-    mode: 'subject_specific',
-    routeId: 'math_exam_found', routeTitle: '수능 기초 컴팩트 루트', routeDescription: '수능 필수 빈출 유형만 압축해서 빠르게 점수를 올리는 현실적 대안.',
-    tagline: '가장 빠른 수능 3등급 패스', intro: '비효율적인 공부를 끊고 필수만 공부합니다.', features: ['수능 빈출 유형만 훈련', '선택과 집중 전략', '수능 기출 기초 분석'] 
-  },
-  math7: { 
-    id: 'math7', subject: 'math', name: '윤도현', gender: 'male', image: '/teachers/math/math7.png', 
-    schoolLevel: 'high', track: 'exam', targetGrades: ['고3', 'N수'], targetRanks: ['2~3등급'],
-    mode: 'subject_specific',
-    routeId: 'math_exam_prac', routeTitle: '수능 실전 감각 극대화 루트', routeDescription: '수능 당일 최상의 퍼포먼스를 내기 위한 극한의 실전 모의고사 훈련.',
-    tagline: '수능 날 강해지는 실전 수학', intro: '수능 현장을 지배할 수 있는 멘탈과 스킬.', features: ['실전 모의고사 집중 풀이', '타임 어택 훈련', '실수 방지 솔루션'] 
-  },
-  math8: { 
-    id: 'math8', subject: 'math', name: '최하율', gender: 'female', image: '/teachers/math/math8.png', 
-    schoolLevel: 'high', track: 'exam', targetGrades: ['고3', 'N수'], targetRanks: ['1등급'],
-    mode: 'subject_specific',
-    routeId: 'math_exam_top', routeTitle: '수능 최상위 만점 루트', routeDescription: '1등급을 넘어 의치한 만점을 목표로 하는 초고난도 집중 돌파 루트.',
-    tagline: '만점을 향한 정밀한 타격', intro: '만점이 아니면 허락하지 않는 최고의 난이도.', features: ['초고난도 N제 훈련', '조건의 미세한 함정 분석', '상위 1% 전용 솔루션'] 
-  },
+  // ── 고등 수학은 hTeacherProfiles.js에서 중앙 관리됩니다. ──
+
+
 
   // ── 영어 (8명) ──
   eng1: { 
-    id: 'eng1', subject: 'eng', name: '백도진', gender: 'male', image: '/teachers/eng/eng1.png', 
+    id: 'eng1', subject: 'eng', name: '백도진', gender: 'male', image: '/teachers/eng/eng1.webp', 
     schoolLevel: 'high', track: 'foundation', targetGrades: ['고1', '고2'], targetRanks: ['4~6등급'],
     mode: 'interest_reading',
     routeId: 'eng_high_story', routeTitle: '고등 기초 스토리 독해 루트', routeDescription: '짧고 재미있는 일상 스토리로 영어의 흥미와 기초 해석력을 되찾는 과정입니다.',
@@ -87,7 +33,7 @@ export const TEACHER_PROFILES = {
     tagline: '영어가 읽히는 놀라운 스토리', intro: '단순 반복 영작 금지. 쉽고 재밌는 스토리로 영어를 이해합니다.', features: ['짧은 일상 스토리 독해', '스토리 기반 맥락 이해', '영작 없는 편안한 해석'] 
   },
   eng2: { 
-    id: 'eng2', subject: 'eng', name: '설윤아', gender: 'female', image: '/teachers/eng/eng2.png', 
+    id: 'eng2', subject: 'eng', name: '설윤아', gender: 'female', image: '/teachers/eng/eng2.webp', 
     schoolLevel: 'middle', track: 'advanced', targetGrades: ['중2', '중3'], targetRanks: ['1~2등급'],
     mode: 'exam_reading',
     routeId: 'eng_mid_adv', routeTitle: '중등 심화 수능 선행 루트', routeDescription: '중학교 때 이미 수능 영어 핵심을 마스터하는 템포 빠른 선행 과정.',
@@ -103,42 +49,42 @@ export const TEACHER_PROFILES = {
     tagline: '예비 고등을 위한 단단한 영어', intro: '수능 모의고사를 두려움 없이 풀 수 있는 실력.', features: ['고등 문법/구문 선행', '장문 독해 훈련', '수능 기출맛보기'] 
   },
   eng3: { 
-    id: 'eng3', subject: 'eng', name: '한시우', gender: 'male', image: '/teachers/eng/eng3.png', 
+    id: 'eng3', subject: 'eng', name: '한시우', gender: 'male', image: '/teachers/eng/eng3.webp', 
     schoolLevel: 'high', track: 'foundation', targetGrades: ['고1', '고2'], targetRanks: ['4~6등급'],
     mode: 'subject_specific',
     routeId: 'eng_high_found', routeTitle: '고등 영포자 구원 루트', routeDescription: '포기하기 직전의 영어를 끌어올려 필수 등급을 방어하는 단기 완성 루트.',
     tagline: '마지막으로 영어를 믿어봐', intro: '문법 용어 없이 이해시키는 구문 독해.', features: ['필수 영단어 매일 반복', '문장 끊어 읽기 공식', '해석의 감 유지'] 
   },
   eng4: { 
-    id: 'eng4', subject: 'eng', name: '정유나', gender: 'female', image: '/teachers/eng/eng4.png', 
+    id: 'eng4', subject: 'eng', name: '정유나', gender: 'female', image: '/teachers/eng/eng4.webp', 
     schoolLevel: 'high', track: 'advanced', targetGrades: ['고1', '고2'], targetRanks: ['1~2등급'],
     mode: 'logic_advanced',
     routeId: 'eng_high_gpa', routeTitle: '고등 내신 1등급 방어 루트', routeDescription: '교과서 본문과 부교재의 지엽적인 변형까지 완벽하게 소화하는 내신 대비반.',
     tagline: '빈틈없는 내신 1등급 로드맵', intro: '서술형 영작부터 지문 변형까지 대비.', features: ['지문 구조화 암기법', '서술형 영작 패턴 훈련', '어법 함정 돌파'] 
   },
   eng5: { 
-    id: 'eng5', subject: 'eng', name: '신지훈', gender: 'male', image: '/teachers/eng/eng5.png', 
+    id: 'eng5', subject: 'eng', name: '신지훈', gender: 'male', image: '/teachers/eng/eng5.webp', 
     schoolLevel: 'high', track: 'advanced', targetGrades: ['고2', '고3'], targetRanks: ['1~2등급'],
     mode: 'subject_specific',
     routeId: 'eng_high_adv', routeTitle: '고등 심화 구문 독해 루트', routeDescription: '복잡한 수식과 기나긴 문장을 한국어처럼 자연스럽게 처리하는 심화 과정.',
     tagline: '복잡한 문장도 한 눈에', intro: '번역이 아닌 진정한 이해로 이끕니다.', features: ['초장문 구조 분석', 'EBS 연계 심층 분석', '고난도 주제 완벽 정리'] 
   },
   eng6: { 
-    id: 'eng6', subject: 'eng', name: '임하민', gender: 'male', image: '/teachers/eng/eng6.png', 
+    id: 'eng6', subject: 'eng', name: '임하민', gender: 'male', image: '/teachers/eng/eng6.webp', 
     schoolLevel: 'high', track: 'exam', targetGrades: ['고3', 'N수'], targetRanks: ['4~5등급'],
     mode: 'subject_specific',
     routeId: 'eng_exam_found', routeTitle: '수능 절대평가 3등급 보장 루트', routeDescription: '딱 필요한 빈출 유형(주제, 제목, 목적 등)만 맞춰서 3등급 컷을 넘기는 전략.',
     tagline: '효율로 승부하는 수능 3등급', intro: '들을 것 듣고 맞출 것 맞추는 콤팩트 강의.', features: ['듣기 만점 방어', '쉬운 유형 절대 방어', '어려운 문항 버리기 전략'] 
   },
   eng7: { 
-    id: 'eng7', subject: 'eng', name: '류지호', gender: 'male', image: '/teachers/eng/eng7.png', 
+    id: 'eng7', subject: 'eng', name: '류지호', gender: 'male', image: '/teachers/eng/eng7.webp', 
     schoolLevel: 'high', track: 'exam', targetGrades: ['고3', 'N수'], targetRanks: ['2~3등급'],
     mode: 'subject_specific',
     routeId: 'eng_exam_prac', routeTitle: '수능 빈칸/순서/삽입 마스터 루트', routeDescription: '영어에서 가장 오답률이 높은 논리 파트를 기계적인 공식으로 풀어내는 실전 반.',
     tagline: '답의 근거를 찾는 엑스레이', intro: '느낌이 아닌 오답 소거법과 명확한 근거 잡기.', features: ['논리 전개 공식 적용', '매력적인 오답 소거법', '실전 모의고사 멘탈 관리'] 
   },
   eng8: { 
-    id: 'eng8', subject: 'eng', name: '송채린', gender: 'female', image: '/teachers/eng/eng8.png', 
+    id: 'eng8', subject: 'eng', name: '송채린', gender: 'female', image: '/teachers/eng/eng8.webp', 
     schoolLevel: 'high', track: 'exam', targetGrades: ['고1', '고2', '고3'], targetRanks: ['1등급 일부', '2등급', '3등급'],
     mode: 'subject_specific',
     routeId: 'eng_logic_reading', routeTitle: '논리 독해 심화 루트', routeDescription: '한두 문제 차이로 흔들리지 않는 압도적인 1등급을 위한 초정밀 훈련 루트.',
@@ -171,28 +117,28 @@ export const TEACHER_PROFILES = {
 
   // ── 물리 (4명) ──
   physics1: { 
-    id: 'physics1', subject: 'physics', name: '주현우', gender: 'male', image: '/teachers/physics/physics1.png', 
+    id: 'physics1', subject: 'physics', name: '주현우', gender: 'male', image: '/teachers/physics/physics1.webp', 
     schoolLevel: 'high', track: 'foundation', targetGrades: ['고2', '고3'], targetRanks: ['3~5등급'],
     mode: 'subject_specific',
     routeId: 'phys_found', routeTitle: '물리 개념 정상화 루트', routeDescription: '물리가 두렵고 계산이 안 풀리는 학생을 위한 세상에서 가장 편안한 물리 기초.',
     tagline: '눈으로 보는 직관 물리학', intro: '공식 암기를 최소화하고 현상을 이해시킵니다.', features: ['개념 시각화 강의', '역학 기초 반복 훈련', '쉬운 3점 문항 방어'] 
   },
   physics2: { 
-    id: 'physics2', subject: 'physics', name: '안세연', gender: 'female', image: '/teachers/physics/physics2.png', 
+    id: 'physics2', subject: 'physics', name: '안세연', gender: 'female', image: '/teachers/physics/physics2.webp', 
     schoolLevel: 'high', track: 'advanced', targetGrades: ['고2', '고3'], targetRanks: ['1~2등급'],
     mode: 'subject_specific',
     routeId: 'phys_gpa', routeTitle: '물리 내신 만점 돌파 루트', routeDescription: '수능형 내신 문제까지 전부 잡아내는 꼼꼼하고 예리한 학교 시험 특화.',
     tagline: '오답의 틈을 없애는 정밀성', intro: '가장 많은 선배들이 검증한 물리 만점 플랜.', features: ['학교 기출 집중 분석', '함정 문항 완벽 대처', '서술형 감점 요소 파악'] 
   },
   physics3: { 
-    id: 'physics3', subject: 'physics', name: '신재혁', gender: 'male', image: '/teachers/physics/physics3.png', 
+    id: 'physics3', subject: 'physics', name: '신재혁', gender: 'male', image: '/teachers/physics/physics3.webp', 
     schoolLevel: 'high', track: 'exam', targetGrades: ['고3', 'N수'], targetRanks: ['2~3등급'],
     mode: 'subject_specific',
     routeId: 'phys_exam', routeTitle: '수능 물리 실전 가속 루트', routeDescription: '시간이 부족한 물리학 풀이를 위해 최적화된 도구 모음집과 실전 감각 배양.',
     tagline: '1분 컷을 향한 지름길', intro: '역학을 패턴화하여 누구보다 스피디하게 풀어냅니다.', features: ['시간 단축 스킬', '특수 도구 활용 풀이', '타임 어택 실전 모의고사'] 
   },
   physics4: { 
-    id: 'physics4', subject: 'physics', name: '오지윤', gender: 'female', image: '/teachers/physics/physics4.png', 
+    id: 'physics4', subject: 'physics', name: '오지윤', gender: 'female', image: '/teachers/physics/physics4.webp', 
     schoolLevel: 'high', track: 'exam', targetGrades: ['고3', 'N수'], targetRanks: ['1등급'],
     mode: 'subject_specific',
     routeId: 'phys_top', routeTitle: '수능 물리 역학 정복 루트', routeDescription: '물리의 꽃인 킬러 역학/전자기 문항을 완벽히 부수고 항상 50점을 확보하는 과정.',
@@ -201,28 +147,28 @@ export const TEACHER_PROFILES = {
 
   // ── 화학 (4명) ──
   chemistry1: { 
-    id: 'chemistry1', subject: 'chemistry', name: '이태준', gender: 'male', image: '/teachers/chemistry/chemistry1.png', 
+    id: 'chemistry1', subject: 'chemistry', name: '이태준', gender: 'male', image: '/teachers/chemistry/chemistry1.webp', 
     schoolLevel: 'high', track: 'foundation', targetGrades: ['고2', '고3'], targetRanks: ['3~5등급'],
     mode: 'subject_specific',
     routeId: 'chem_found', routeTitle: '화학 진입 장벽 분쇄 루트', routeDescription: '양적 관계의 문턱마저 넘지 못한 수험생을 위한 세상에서 가장 명쾌한 입문.',
     tagline: '원리로 통쾌하게 부수는 화학', intro: '복잡한 계산 없이 원리만으로 풀 수 있습니다.', features: ['양적 관계 시작점 코칭', '비킬러 개념 고정화', '화학식 해석 기초 다지기'] 
   },
   chemistry2: { 
-    id: 'chemistry2', subject: 'chemistry', name: '강하윤', gender: 'female', image: '/teachers/chemistry/chemistry2.png', 
+    id: 'chemistry2', subject: 'chemistry', name: '강하윤', gender: 'female', image: '/teachers/chemistry/chemistry2.webp', 
     schoolLevel: 'high', track: 'advanced', targetGrades: ['고2', '고3'], targetRanks: ['1~2등급'],
     mode: 'subject_specific',
     routeId: 'chem_gpa', routeTitle: '화학 내신 1등급 독점 루트', routeDescription: '내신 특유의 까다로운 화학 개념 검증과 변형 문항을 완벽히 방어하는 코스.',
     tagline: '실망을 모르는 화학 만점반', intro: '예리한 눈으로 함정을 낱낱이 파헤칩니다.', features: ['지엽 개념 완벽 통제', '1등급 결정 문항 대비', '학교별 기출 복원'] 
   },
   chemistry3: { 
-    id: 'chemistry3', subject: 'chemistry', name: '선우진', gender: 'male', image: '/teachers/chemistry/chemistry3.png', 
+    id: 'chemistry3', subject: 'chemistry', name: '선우진', gender: 'male', image: '/teachers/chemistry/chemistry3.webp', 
     schoolLevel: 'high', track: 'exam', targetGrades: ['고3', 'N수'], targetRanks: ['2~3등급'],
     mode: 'subject_specific',
     routeId: 'chem_exam', routeTitle: '수능 화학 킬러 진입 루트', routeDescription: '비킬러를 넘어 양적 관계와 중화 반응 등 본격적인 수능 1등급 장벽을 뚫는 코스.',
     tagline: '점수 급상승의 기폭제', intro: '화학의 뼈대를 완성하고 킬러 유형에 익숙해집니다.', features: ['비킬러 스피드 풀이', '양적관계 공식화 적용', '실전 모의고사 운영 팁'] 
   },
   chemistry4: { 
-    id: 'chemistry4', subject: 'chemistry', name: '백서연', gender: 'female', image: '/teachers/chemistry/chemistry4.png', 
+    id: 'chemistry4', subject: 'chemistry', name: '백서연', gender: 'female', image: '/teachers/chemistry/chemistry4.webp', 
     schoolLevel: 'high', track: 'exam', targetGrades: ['고3', 'N수'], targetRanks: ['1등급'],
     mode: 'subject_specific',
     routeId: 'chem_top', routeTitle: '수능 화학 50점 보장 루트', routeDescription: '최상위권 생존을 위한 시간 단축의 극의. 모든 킬러를 1분 내에 해독합니다.',
@@ -231,28 +177,28 @@ export const TEACHER_PROFILES = {
 
   // ── 생명과학 (4명) ──
   bio1: { 
-    id: 'bio1', subject: 'bio', name: '정우현', gender: 'male', image: '/teachers/bio/bio1.png', 
+    id: 'bio1', subject: 'bio', name: '정우현', gender: 'male', image: '/teachers/bio/bio1.webp', 
     schoolLevel: 'high', track: 'foundation', targetGrades: ['고2', '고3'], targetRanks: ['3~5등급'],
     mode: 'subject_specific',
     routeId: 'bio_found', routeTitle: '생명과학 비유전 만점 루트', routeDescription: '유전이 두렵더라도 나머지 비유전 파트에서 무조건 만점을 받아 3등급 컷을 확보합니다.',
     tagline: '점수가 차곡차곡 쌓이는 생명', intro: '생명과학의 70%를 확실하게 책임집니다.', features: ['비유전 완벽 암기 코칭', '헷갈리는 개념 일망타진', '쉬운 문항 절대 방어'] 
   },
   bio2: { 
-    id: 'bio2', subject: 'bio', name: '이채원', gender: 'female', image: '/teachers/bio/bio2.png', 
+    id: 'bio2', subject: 'bio', name: '이채원', gender: 'female', image: '/teachers/bio/bio2.webp', 
     schoolLevel: 'high', track: 'advanced', targetGrades: ['고2', '고3'], targetRanks: ['1~2등급'],
     mode: 'subject_specific',
     routeId: 'bio_gpa', routeTitle: '생명과학 내신 압도 1위 루트', routeDescription: '내신 시험 고유의 엉뚱한 지엽 함정과 디테일을 완벽하게 잡아내는 꼼꼼반.',
     tagline: '흔들림 없는 생명과학 1번지', intro: '세밀한 곳까지 파고들어 절대 점수를 뺏기지 않습니다.', features: ['지엽 선지 대비 훈련', '교과서 외 개념 방어', '서술형 집중 연습'] 
   },
   bio3: { 
-    id: 'bio3', subject: 'bio', name: '김하준', gender: 'male', image: '/teachers/bio/bio3.png', 
+    id: 'bio3', subject: 'bio', name: '김하준', gender: 'male', image: '/teachers/bio/bio3.webp', 
     schoolLevel: 'high', track: 'exam', targetGrades: ['고3', 'N수'], targetRanks: ['2~3등급'],
     mode: 'subject_specific',
     routeId: 'bio_exam', routeTitle: '수능 가계도 첫걸음 루트', routeDescription: '유전의 꽃, 가계도를 더 이상 포기하지 않고 기초부터 차근차근 해석하는 훈련.',
     tagline: '유전의 두려움을 딛고 일어서다', intro: '논리적인 유전 해석법으로 새로운 돌파구를 엽니다.', features: ['유전 확률 단계별 분석', '가계도 기초 해석 규칙', '도표 분석력 향상'] 
   },
   bio4: { 
-    id: 'bio4', subject: 'bio', name: '류나연', gender: 'female', image: '/teachers/bio/bio4.png', 
+    id: 'bio4', subject: 'bio', name: '류나연', gender: 'female', image: '/teachers/bio/bio4.webp', 
     schoolLevel: 'high', track: 'exam', targetGrades: ['고3', 'N수'], targetRanks: ['1등급'],
     mode: 'subject_specific',
     routeId: 'bio_top', routeTitle: '수능 생명 킬러 해부 루트', routeDescription: '수능 역사상 가장 어려웠던 가계도와 돌연변이 문항마저 기계적으로 풀어내는 최상위반.',
@@ -261,28 +207,28 @@ export const TEACHER_PROFILES = {
 
   // ── 지구과학 (4명) ──
   earth1: { 
-    id: 'earth1', subject: 'earth', name: '장동욱', gender: 'male', image: '/teachers/earth/earth1.png', 
+    id: 'earth1', subject: 'earth', name: '장동욱', gender: 'male', image: '/teachers/earth/earth1.webp', 
     schoolLevel: 'high', track: 'foundation', targetGrades: ['고2', '고3'], targetRanks: ['3~5등급'],
     mode: 'subject_specific',
     routeId: 'earth_found', routeTitle: '지구과학 노베이스 쾌속 진입 루트', routeDescription: '지구과학을 처음 선택하거나 늦게 진입한 학생들을 위한 가장 편안하고 빠른 안착.',
     tagline: '지구과학의 든든한 가이드', intro: '방대한 암기량을 가장 쉽게 소화하게 돕습니다.', features: ['가벼운 개념 시각화', '입문형 모의고사 훈련', '포기 방지 페이스 메이킹'] 
   },
   earth2: { 
-    id: 'earth2', subject: 'earth', name: '민하린', gender: 'female', image: '/teachers/earth/earth2.png', 
+    id: 'earth2', subject: 'earth', name: '민하린', gender: 'female', image: '/teachers/earth/earth2.webp', 
     schoolLevel: 'high', track: 'advanced', targetGrades: ['고2', '고3'], targetRanks: ['1~2등급'],
     mode: 'subject_specific',
     routeId: 'earth_gpa', routeTitle: '지구과학 내신 철벽어 루트', routeDescription: '학교마다 다른 지엽적인 개념과 까다로운 선지 변형을 완벽히 방어합니다.',
     tagline: '교과서를 통째로 먹는 암기력', intro: '학교 쌤의 출제 의도까지 캐치하는 디테일.', features: ['단원별 함정 집중 분석', '학교별 기출 빈출 비교', '빈칸 채우기 하드 트레이닝'] 
   },
   earth3: { 
-    id: 'earth3', subject: 'earth', name: '남기주', gender: 'male', image: '/teachers/earth/earth3.png', 
+    id: 'earth3', subject: 'earth', name: '남기주', gender: 'male', image: '/teachers/earth/earth3.webp', 
     schoolLevel: 'high', track: 'exam', targetGrades: ['고3', 'N수'], targetRanks: ['2~3등급'],
     mode: 'subject_specific',
     routeId: 'earth_exam', routeTitle: '수능 지구과학 자료해석 집중 루트', routeDescription: '지구과학 최대 고비인 도표, 그래프, 천안 사진 등 입체적인 자료 해석 정복 훈련.',
     tagline: '자료를 보면 답이 보인다', intro: '수치와 그림 속에 숨겨진 정답의 열쇠를 찾습니다.', features: ['도표 해석의 알고리즘화', '신경향 자료 완벽 대비', '시간 부족 현상 개선'] 
   },
   earth4: { 
-    id: 'earth4', subject: 'earth', name: '성지아', gender: 'female', image: '/teachers/earth/earth4.png', 
+    id: 'earth4', subject: 'earth', name: '성지아', gender: 'female', image: '/teachers/earth/earth4.webp', 
     schoolLevel: 'high', track: 'exam', targetGrades: ['고3', 'N수'], targetRanks: ['1등급'],
     mode: 'subject_specific',
     routeId: 'earth_top', routeTitle: '수능 천체 및 킬러 돌파 루트', routeDescription: '지구과학 만점으로 향하는 마지막 방해물, 초고난도 천체 좌표와 지질 킬러 타파.',
@@ -331,13 +277,14 @@ Object.values(TEACHER_PROFILES).forEach(teacher => {
  * @param {string} id
  * @returns {object|null}
  */
-import { MIDDLE_TEACHER_PROFILES } from './mTeacherProfiles';
-import { HIGH_TEACHER_PROFILES } from './hTeacherProfiles';
+import { MIDDLE_TEACHER_PROFILES } from '@/data/mTeacherProfiles';
+import { HIGH_TEACHER_PROFILES } from '@/data/hTeacherProfiles';
 
 const ALL_TEACHERS = { ...TEACHER_PROFILES, ...MIDDLE_TEACHER_PROFILES, ...HIGH_TEACHER_PROFILES };
 
 export function getTeacherById(id) {
-  return ALL_TEACHERS[id] ?? null;
+  if (ALL_TEACHERS[id]) return ALL_TEACHERS[id];
+  return Object.values(ALL_TEACHERS).find(t => t.id === id) ?? null;
 }
 
 /**

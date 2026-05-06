@@ -41,6 +41,43 @@ export const ENGLISH_PHASES = {
   }
 };
 
+export const READING_SSOT_TIER1 = {
+  description: '1등급 실전 구조 (Top Tier Reading SSOT)',
+  totalTimeMin: 60,
+  passageCountMin: 7,
+  passageCountMax: 9,
+  targetRanks: ['1등급', '1~2등급'],
+  structure: [
+    { phase: 'Passage 1~3', type: '기본 구조 훈련', difficulty: '중상', questions: ['빈칸 1', '요약 1'] },
+    { phase: 'Passage 4~5', type: '핵심 유형 집중', difficulty: '상', questions: ['빈칸 1', '문장 삽입 1'] },
+    { phase: 'Passage 6~7', type: '킬러 구간', difficulty: '최상', questions: ['순서 배열 1', '빈칸 1'] },
+    { phase: 'Passage 8~9', type: '고난도 확장 (선택)', difficulty: '최상', questions: ['복합 (빈칸+요약+어휘)'] }
+  ],
+  passageRules: {
+    lengthLines: '6~10문장',
+    mandatoryElements: ['개념 (정의)', '예시', '대비 (However / contrast)', '결론'],
+    evidenceRule: '반드시 지문 기반 (절대 외부 추론 금지)'
+  },
+  questionDistribution: {
+    blank: '3~4문제',
+    ordering: '1~2문제',
+    insertion: '1~2문제',
+    summary: '1~2문제',
+    vocabulary: '1문제',
+    total: '8~12문제'
+  },
+  strictInteractionRule: {
+    forbidden: 'AI 설명 먼저 금지',
+    flow: '지문 → 질문 → 학생 답 → AI 교정',
+    mandatoryStudentAnswerFormat: [
+      '1. 구조 (개념 / 예시 / 결론)',
+      '2. 핵심 단어',
+      '3. 논리 흐름',
+      '4. 답 선택 이유'
+    ]
+  }
+};
+
 export const ENGLISH_GRADE_CONFIG = {
   middle1: {
     vocabLevel: '교육부 필수 기초',

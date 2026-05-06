@@ -21,7 +21,7 @@ export default function TeacherMotion({ teacher, teacherState }) {
   // ID 기반 경로. 최종 프로덕션에서는 .mp4를 사용합니다.
   const videoSrc = `/teachers/${subject}/${teacherId}.mp4`;
   // 현재 Veo 3 생성 결과물인 PNG 포맷 폴백
-  const imageFallbackSrc = `/teachers/${subject}/${teacherId}.png`;
+  const imageFallbackSrc = `/teachers/${subject}/${teacherId}.webp`;
 
   // 선생님 변경 시 에러 상태 초기화
   useEffect(() => {
